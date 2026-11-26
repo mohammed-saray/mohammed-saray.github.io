@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohammed2345353.github.io/sitemap.xml
+Sitemap: https://mohammed-saray.github.io/sitemap.xml

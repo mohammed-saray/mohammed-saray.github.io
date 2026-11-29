@@ -86,7 +86,11 @@
         <span data-l="en">Mohammed Al-Saray<span class="brand-dot">.</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <button id="menu-toggle" class="ctrl-btn" type="button" aria-controls="primary-nav" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span class="menu-label" data-l="ar">القائمة</span><span class="menu-label" data-l="en">Menu</span>
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a class="nav-link" href="#featured"><span data-l="ar">المميّزة</span><span data-l="en">Featured</span></a>
         <a class="nav-link" href="#projects"><span data-l="ar">المشاريع</span><span data-l="en">Projects</span></a>
         <a class="nav-link" href="#about"><span data-l="ar">عنّي</span><span data-l="en">About</span></a>
@@ -387,6 +391,9 @@
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
+        <button class="ctrl-btn" id="show-projects" type="button" aria-controls="projects-grid" hidden>
+          <span data-l="ar">عرض كل المشاريع</span><span data-l="en">Show all projects</span>
+        </button>
       </div>
     </section>
 

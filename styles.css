@@ -405,8 +405,8 @@ html[lang="en"] .hero-kicker {
 .hero-title {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(2.25rem, 9.2vw, 4.9rem);
-  line-height: 1.14;
+  font-size: clamp(1.85rem, 7.4vw, 3.8rem);
+  line-height: 1.45;
   max-width: 15ch;
 }
 

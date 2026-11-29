@@ -492,6 +492,26 @@
       grid.appendChild(frag);
     }
 
+    const menu = $('#menu-toggle');
+    const nav = $('#primary-nav');
+    const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+    });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && (!nav.contains(event.target) || event.target.closest('a'))) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menu.focus();
+      }
+    });
+    window.matchMedia('(min-width: 860px)').addEventListener('change', closeMenu);
+
+    const mobile = window.matchMedia('(max-width: 760px)');
+    const showProjects = $('#show-projects');
+    let expanded = false;
     // Filter state & counts
     let activeFilter = 'all';
     const filterButtons = $$('.filter-btn');
@@ -509,11 +529,14 @@
     function applyFilter(filterKey) {
       activeFilter = filterKey;
       let shown = 0;
+      let limited = false;
       $$('.project-card', grid).forEach((card) => {
         const cats = (card.dataset.cats || '').split(',');
         const match = filterKey === 'all' || cats.includes(filterKey);
-        card.classList.toggle('is-hidden', !match);
-        if (match) {
+        const visible = match && (filterKey !== 'all' || !mobile.matches || expanded || shown < 6);
+        if (match && !visible) limited = true;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) {
           shown += 1;
           card.classList.add('is-visible');
         }
@@ -522,9 +545,16 @@
       filterButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.filter === filterKey));
       });
+      showProjects.hidden = !limited;
       updateFilterStatus(shown);
     }
 
+    showProjects.addEventListener('click', () => {
+      expanded = true;
+      applyFilter(activeFilter);
+      grid.children[6]?.querySelector('a')?.focus();
+    });
+    mobile.addEventListener('change', () => applyFilter(activeFilter));
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
     });
@@ -688,7 +718,6 @@
       window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
     }
 
-    // Initialize default filter status without bypassing scroll reveal on initial load
-    updateFilterStatus(PROJECTS.length);
+    applyFilter(activeFilter);
   });
 })();

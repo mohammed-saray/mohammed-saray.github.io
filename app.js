@@ -559,7 +559,7 @@
       btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
     });
 
-    // Language switcher (Arabic RTL default, English LTR toggle)
+    // Language switcher (English LTR default, Arabic RTL toggle)
     const titles = {
       ar: 'محمد السراي | مطوّر ذكاء اصطناعي',
       en: 'Mohammed Al-Saray | AI Developer'
@@ -573,7 +573,7 @@
     }
 
     function setLang(lang) {
-      const safeLang = lang === 'en' ? 'en' : 'ar';
+      const safeLang = lang === 'ar' ? 'ar' : 'en';
       root.lang = safeLang;
       root.dir = safeLang === 'ar' ? 'rtl' : 'ltr';
       document.title = titles[safeLang];
@@ -594,7 +594,7 @@
 
     const urlLang = new URLSearchParams(location.search).get('lang');
     const savedLang = storage.get('lang');
-    setLang(urlLang === 'en' || urlLang === 'ar' ? urlLang : (savedLang || 'ar'));
+    setLang(urlLang === 'en' || urlLang === 'ar' ? urlLang : (savedLang || 'en'));
 
     if (langBtn) {
       langBtn.addEventListener('click', () => {

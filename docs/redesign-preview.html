@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohammed Al-Saray | Redesign Mock Preview (redesign/cards)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --bg-elev: #111115;
+      --bg-card: #15151a;
+      --bg-card-hover: #1b1b22;
+      --ink: #f4f1ea;
+      --ink-2: #a9a59b;
+      --ink-3: #7d7970;
+      --border: rgba(244, 241, 234, 0.08);
+      --border-strong: rgba(244, 241, 234, 0.18);
+      --accent: #ff6b35;
+      --accent-ink: #0a0a0c;
+      --accent-soft: rgba(255, 107, 53, 0.12);
+      --accent-border: rgba(255, 107, 53, 0.38);
+      --glass: rgba(10, 10, 12, 0.82);
+      --sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      --serif-en: "Instrument Serif", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --max: 1080px;
+      --gutter: clamp(18px, 4.5vw, 48px);
+      --sec-py: clamp(52px, 7vw, 88px);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elev: #fcfaf6;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9f6ef;
+      --ink: #161513;
+      --ink-2: #524e47;
+      --ink-3: #6f6a61;
+      --border: rgba(22, 21, 19, 0.09);
+      --border-strong: rgba(22, 21, 19, 0.20);
+      --accent: #c84312;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(200, 67, 18, 0.10);
+      --accent-border: rgba(200, 67, 18, 0.34);
+      --glass: rgba(246, 243, 236, 0.86);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.6px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body:has(dialog[open]) { overflow: hidden; }
+    html[lang="ar"] [data-l="en"],
+    html[lang="en"] [data-l="ar"] { display: none !important; }
+    html[dir="rtl"] .dir-arrow { display: inline-block; transform: scaleX(-1); }
+    .latin-mono { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; font-size: 0.9em; }
+
+    .wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      height: 66px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative;
+    }
+    .brand { font-weight: 600; font-size: 0.98rem; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .site-nav { display: none; gap: 24px; color: var(--ink-2); font-size: 0.92rem; }
+    .site-nav a { min-height: 44px; display: inline-flex; align-items: center; transition: color 180ms var(--ease); }
+    .site-nav a:hover { color: var(--ink); }
+    @media (max-width: 859px) {
+      .site-nav.is-open {
+        display: flex; flex-direction: column; gap: 4px;
+        position: absolute; top: 66px; inset-inline: 0;
+        padding: 12px 16px; background: var(--bg-elev);
+        border: 1px solid var(--border-strong); border-radius: 0 0 var(--radius-md) var(--radius-md);
+      }
+    }
+    @media (min-width: 860px) {
+      .site-nav { display: flex; }
+      #menu-toggle { display: none; }
+    }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      min-height: 44px; min-width: 44px; padding-inline: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.84rem;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .ctrl-btn:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+
+    /* Sections */
+    .section { padding-block: var(--sec-py); border-top: 1px solid var(--border); }
+    .hero { padding-block: clamp(64px, 10vw, 116px) var(--sec-py); }
+    .eyebrow { margin: 0 0 10px; color: var(--ink-3); font-size: 0.78rem; }
+    html[lang="en"] .eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    html[lang="en"] h1, html[lang="en"] h2 { font-family: var(--serif-en); font-weight: 400; letter-spacing: -0.02em; }
+    html[lang="ar"] h1, html[lang="ar"] h2 { font-family: var(--sans); font-weight: 700; letter-spacing: 0; }
+
+    .hero-box { max-width: 720px; }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(2.35rem, 5.2vw, 4rem); line-height: 1.08; }
+    html[lang="ar"] .hero h1 { line-height: 1.24; }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    html[lang="ar"] .hero h1 em { font-style: normal; }
+    .hero-lead { margin: 0 0 28px; color: var(--ink-2); font-size: 1.06rem; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .btn-primary, .btn-ghost {
+      min-height: 44px; padding: 0 20px; border-radius: var(--radius-sm);
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.92rem;
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid transparent; }
+    .btn-ghost { background: var(--bg-card); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 20px;
+      border-top: 1px solid var(--border); color: var(--ink-2); font-size: 0.85rem;
+    }
+    .hero-stats strong { color: var(--ink); font-family: var(--mono); font-weight: 500; margin-inline-end: 4px; }
+
+    /* About */
+    .about-layout { display: grid; gap: 20px; }
+    @media (min-width: 860px) { .about-layout { grid-template-columns: 0.38fr 0.62fr; align-items: baseline; } }
+    .sec-title { margin: 0; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.16; }
+    .about-copy { margin: 0; color: var(--ink-2); max-width: 58ch; font-size: 1.02rem; }
+
+    /* Skills */
+    .sec-head { margin-bottom: 24px; }
+    .skills-grid {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    }
+    .skill-tile {
+      padding: 16px; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .skill-name { font-weight: 600; font-size: 0.96rem; margin-bottom: 4px; }
+    .skill-meta { color: var(--ink-3); font-size: 0.82rem; }
+
+    /* Projects: Hidden by Default */
+    .launchers-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .launchers-grid { grid-template-columns: repeat(2, 1fr); } }
+    .cat-launcher {
+      width: 100%; min-height: 78px; padding: 18px 20px; text-align: start;
+      border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .cat-launcher:hover { background: var(--bg-card-hover); border-color: var(--border-strong); transform: translateY(-1px); }
+    .cat-launcher[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent-border); }
+    .cat-main { display: flex; flex-direction: column; gap: 4px; }
+    .cat-title { font-weight: 600; font-size: 1.02rem; }
+    .cat-sub { color: var(--ink-2); font-size: 0.82rem; }
+    .cat-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .cat-count {
+      font-family: var(--mono); font-size: 0.78rem; padding: 3px 8px;
+      border-radius: 999px; border: 1px solid var(--border-strong); color: var(--ink-2);
+    }
+    .cat-icon { font-family: var(--mono); font-size: 1.1rem; color: var(--ink-3); width: 20px; text-align: center; }
+    .cat-launcher[aria-expanded="true"] .cat-icon { color: var(--accent); }
+
+    .projects-drawer {
+      margin-top: 16px; padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elev); border: 1px solid var(--border-strong);
+      animation: drawerIn 220ms var(--ease);
+    }
+    .projects-drawer[hidden] { display: none !important; }
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-status { margin: 0; font-size: 0.84rem; color: var(--ink-2); }
+    .compact-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .compact-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .compact-grid { grid-template-columns: repeat(3, 1fr); } }
+    .project-compact {
+      min-height: 70px; padding: 14px 16px; text-align: start;
+      border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .project-compact:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .pc-meta { font-size: 0.76rem; color: var(--ink-3); display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .pc-title { margin: 0; font-size: 0.96rem; font-weight: 600; }
+    .pc-arrow { color: var(--ink-3); font-size: 0.95rem; }
+
+    /* Modal */
+    dialog#project-modal {
+      padding: 0; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elev); color: var(--ink);
+      max-width: 520px; width: calc(100% - 32px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    dialog#project-modal::backdrop {
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+    }
+    @media (max-width: 639px) {
+      dialog#project-modal {
+        margin: auto 0 0 0; width: 100%; max-width: 100%;
+        border-radius: 20px 20px 0 0; max-height: 88dvh;
+      }
+    }
+    .modal-inner { padding: 22px; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .modal-preview {
+      aspect-ratio: 16 / 8.5; border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: grid; place-items: center; margin-bottom: 18px;
+      color: var(--ink-3); font-family: var(--mono); font-size: 0.85rem;
+    }
+    .modal-title { margin: 0 0 8px; font-size: 1.35rem; font-weight: 600; }
+    .modal-desc { margin: 0 0 20px; color: var(--ink-2); font-size: 0.95rem; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Contact & Footer */
+    .social-row {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-top: 24px;
+    }
+    .social-pill {
+      min-height: 58px; padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .social-pill:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .social-pill.featured { border-color: var(--accent-border); }
+    .social-name { font-weight: 600; font-size: 0.94rem; }
+    .social-handle { color: var(--ink-3); font-family: var(--mono); font-size: 0.8rem; }
+    .site-footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--ink-3); font-size: 0.82rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-l="en">Mohammed Al-Saray</span>
+        <span data-l="ar">محمد السراي</span>
+      </a>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <a href="#about"><span data-l="en">About</span><span data-l="ar">عنّي</span></a>
+        <a href="#skills"><span data-l="en">Skills</span><span data-l="ar">المهارات</span></a>
+        <a href="#projects"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></a>
+        <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
+      </nav>
+      <div class="controls">
+        <button class="ctrl-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">☰</button>
+        <button class="ctrl-btn" id="lang-toggle" type="button">عربي</button>
+        <button class="ctrl-btn" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-box">
+          <p class="eyebrow">
+            <span data-l="en">AI Developer · Open Source</span>
+            <span data-l="ar">مطوّر ذكاء اصطناعي · مفتوح المصدر</span>
+          </p>
+          <h1 id="hero-title">
+            <span data-l="en">Tools that make AI <em>cheaper</em> and clearer.</span>
+            <span data-l="ar">أدوات تجعل الذكاء الاصطناعي <em>أوفر</em> وأوضح.</span>
+          </h1>
+          <p class="hero-lead">
+            <span data-l="en">15 open-source CLIs, agent skills, and interactive web apps.</span>
+            <span data-l="ar">١٥ أداة مفتوحة المصدر بين طرفية ومهارات وكلاء وتطبيقات تفاعلية.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#projects">
+              <span data-l="en">Explore projects</span>
+              <span data-l="ar">استكشف المشاريع</span>
+              <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn-ghost" href="https://github.com/mohammed-saray" target="_blank" rel="noopener">
+              <span class="latin-mono">GitHub</span>
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Snapshot">
+            <span><strong>15</strong> <span data-l="en">Open-source tools</span><span data-l="ar">مشروع مفتوح</span></span>
+            <span><strong>10</strong> <span data-l="en">Quota & token CLIs</span><span data-l="ar">أدوات حصص وتوكنز</span></span>
+            <span><strong>03</strong> <span data-l="en">Live web apps</span><span data-l="ar">تطبيقات حية</span></span>
+            <span><strong>EN/AR</strong> <span data-l="en">Bilingual</span><span data-l="ar">ثنائي اللغة</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="wrap about-layout">
+        <div>
+          <p class="eyebrow"><span data-l="en">01 · About</span><span data-l="ar">٠١ · عنّي</span></p>
+          <h2 class="sec-title" id="about-heading">
+            <span data-l="en">Built from daily work</span>
+            <span data-l="ar">أدوات من واقع الشغل</span>
+          </h2>
+        </div>
+        <p class="about-copy">
+          <span data-l="en">I build lean developer utilities that keep token budgets predictable, rate limits transparent, and multi-agent workflows smooth—paired with practical bilingual content.</span>
+          <span data-l="ar">أبني أدوات خفيفة تضبط استهلاك التوكنز وحدود الاستخدام وتسهّل التنقّل بين نماذج الذكاء الاصطناعي، مع محتوى تقني عملي بالعربي والإنجليزي.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow"><span data-l="en">02 · Skills</span><span data-l="ar">٠٢ · المهارات</span></p>
+          <h2 class="sec-title" id="skills-heading">
+            <span data-l="en">Core stack</span>
+            <span data-l="ar">المجالات الأساسية</span>
+          </h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-tile">
+            <div class="skill-name"><span class="latin-mono">Claude Code</span></div>
+            <div class="skill-meta"><span data-l="en">Skills · Plugins · Hooks</span><span data-l="ar">مهارات · إضافات · خطافات</span></div>
+          </div>
+          <div class="skill-tile">
+            <div class="skill-name"><span class="latin-mono">MCP</span></div>
+            <div class="skill-meta"><span data-l="en">Servers · Token audits</span><span data-l="ar">خوادم · فحص التوكنز</span></div>
+          </div>
+          <div class="skill-tile">
+            <div class="skill-name"><span class="latin-mono">Python · JS</span></div>
+            <div class="skill-meta"><span data-l="en">CLIs · Zero-dep libraries</span><span data-l="ar">أدوات طرفية ومكتبات</span></div>
+          </div>
+          <div class="skill-tile">
+            <div class="skill-name"><span class="latin-mono">Codex · Gemini</span></div>
+            <div class="skill-meta"><span data-l="en">Multi-model handoffs</span><span data-l="ar">سير عمل متعدد النماذج</span></div>
+          </div>
+          <div class="skill-tile">
+            <div class="skill-name"><span data-l="en">Content</span><span data-l="ar">المحتوى</span></div>
+            <div class="skill-meta"><span data-l="en">Reels · Motion · Labs</span><span data-l="ar">ريلز · موشن · مختبرات</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS (Cards hidden by default; revealed on category click; full detail in modal) -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <span id="featured" hidden></span>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow"><span data-l="en">03 · Projects</span><span data-l="ar">٠٣ · المشاريع</span></p>
+          <h2 class="sec-title" id="projects-heading">
+            <span data-l="en">Select a collection to reveal cards</span>
+            <span data-l="ar">اختر مجموعة لإظهار البطاقات</span>
+          </h2>
+        </div>
+
+        <div class="launchers-grid" role="group" aria-label="Project collections">
+          <button class="cat-launcher" type="button" data-cat="featured" aria-expanded="false" aria-controls="projects-drawer">
+            <span class="cat-main">
+              <span class="cat-title"><span data-l="en">Featured & Live Apps</span><span data-l="ar">المختارة والتطبيقات الحية</span></span>
+              <span class="cat-sub"><span data-l="en">ReelVet, Khatwa, Reset Clock, PIC18</span><span data-l="ar">ReelVet وخُطوة وساعة الحصص وPIC18</span></span>
+            </span>
+            <span class="cat-right"><span class="cat-count">04</span><span class="cat-icon" aria-hidden="true">+</span></span>
+          </button>
+
+          <button class="cat-launcher" type="button" data-cat="limits" aria-expanded="false" aria-controls="projects-drawer">
+            <span class="cat-main">
+              <span class="cat-title"><span data-l="en">Quota & Token Tools</span><span data-l="ar">أدوات الحصص والتوكنز</span></span>
+              <span class="cat-sub"><span data-l="en">CLIs & libraries for rate limits</span><span data-l="ar">أدوات طرفية ومكتبات لإدارة الحدود</span></span>
+            </span>
+            <span class="cat-right"><span class="cat-count">10</span><span class="cat-icon" aria-hidden="true">+</span></span>
+          </button>
+
+          <button class="cat-launcher" type="button" data-cat="skills" aria-expanded="false" aria-controls="projects-drawer">
+            <span class="cat-main">
+              <span class="cat-title"><span data-l="en">Agent Skills & Prompts</span><span data-l="ar">مهارات الوكلاء والبرومبت</span></span>
+              <span class="cat-sub"><span data-l="en">Claude Code, Codex & Gemini workflows</span><span data-l="ar">قوالب ومهارات لسير العمل الذكي</span></span>
+            </span>
+            <span class="cat-right"><span class="cat-count">03</span><span class="cat-icon" aria-hidden="true">+</span></span>
+          </button>
+
+          <button class="cat-launcher" type="button" data-cat="all" aria-expanded="false" aria-controls="projects-drawer">
+            <span class="cat-main">
+              <span class="cat-title"><span data-l="en">All Open-Source Projects</span><span data-l="ar">كل المشاريع مفتوحة المصدر</span></span>
+              <span class="cat-sub"><span data-l="en">Complete 15-project index</span><span data-l="ar">الفهرس الكامل (١٥ مشروعاً)</span></span>
+            </span>
+            <span class="cat-right"><span class="cat-count">15</span><span class="cat-icon" aria-hidden="true">+</span></span>
+          </button>
+        </div>
+
+        <div class="projects-drawer" id="projects-drawer" hidden>
+          <div class="drawer-bar">
+            <p class="drawer-status" id="filter-status" aria-live="polite"></p>
+            <button class="ctrl-btn" id="close-drawer" type="button">
+              <span data-l="en">Hide cards</span><span data-l="ar">إخفاء البطاقات</span>
+            </button>
+          </div>
+          <div class="compact-grid" id="projects-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <p class="eyebrow"><span data-l="en">04 · Contact</span><span data-l="ar">٠٤ · تواصل</span></p>
+        <h2 class="sec-title" id="contact-heading">
+          <span data-l="en">Have a tool in mind? Say hello.</span>
+          <span data-l="ar">عندك فكرة أداة؟ تواصل معي.</span>
+        </h2>
+        <div class="social-row">
+          <a class="social-pill featured" href="https://www.instagram.com/m7.ai.g/" target="_blank" rel="noopener">
+            <span class="social-name">Instagram</span>
+            <span class="social-handle">@m7.ai.g</span>
+          </a>
+          <a class="social-pill" href="https://github.com/mohammed-saray" target="_blank" rel="noopener">
+            <span class="social-name">GitHub</span>
+            <span class="social-handle">@mohammed-saray</span>
+          </a>
+          <a class="social-pill" href="https://www.youtube.com/@shadow-hf9qv" target="_blank" rel="noopener">
+            <span class="social-name">YouTube</span>
+            <span class="social-handle">@m7.ai.g</span>
+          </a>
+          <a class="social-pill" href="https://www.facebook.com/share/1EKLW5DwHQ/" target="_blank" rel="noopener">
+            <span class="social-name"><span data-l="en">Facebook</span><span data-l="ar">فيسبوك</span></span>
+            <span class="social-handle">Mohammed Al-Saray</span>
+          </a>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 <span data-l="en">Mohammed Al-Saray</span><span data-l="ar">محمد السراي</span></span>
+          <span class="latin-mono">HTML · CSS · JS · GitHub Pages</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <span class="latin-mono" id="modal-meta"></span>
+        <button class="ctrl-btn" id="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-preview" id="modal-preview"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const PROJECTS = [
+      { id: 'reelvet', cats: ['featured', 'skills'], kind: 'Claude Code Skill', titleEn: 'ReelVet', titleAr: 'ReelVet', descEn: 'Paste a Reel or TikTok promoting AI tools, and Claude vets them before you trust them.', descAr: 'الصق رابط ريل أو تيك توك يروّج لأدوات ذكاء اصطناعي ليفحصها Claude قبل أن تثق بها.', url: 'https://github.com/mohammed-saray/reelvet', live: false },
+      { id: 'khatwa', cats: ['featured', 'live'], kind: 'Live App', titleEn: 'Khatwa · خُطوة', titleAr: 'خُطوة · Khatwa', descEn: 'Interactive programming lab with animated Python & JS scenes.', descAr: 'مختبر تفاعلي يعلّم أساسيات البرمجة بمشاهد متحركة بأمثلة Python وJavaScript.', url: 'https://mohammed-saray.github.io/khatwa/', live: true },
+      { id: 'ai-reset-clock', cats: ['featured', 'limits', 'live'], kind: 'Live App', titleEn: 'AI Reset Clock', titleAr: 'AI Reset Clock', descEn: 'Quota reset countdowns for Claude, ChatGPT, and Gemini in your timezone.', descAr: 'عدّاد تنازلي لمواعيد تجدّد حصص Claude وChatGPT وGemini بتوقيتك.', url: 'https://mohammed-saray.github.io/ai-reset-clock/', live: true },
+      { id: 'pic18-simulator', cats: ['featured', 'live'], kind: 'Live App', titleEn: 'PIC18 Simulator', titleAr: 'محاكي PIC18', descEn: 'Interactive lab for PIC18 instruction pipeline and Harvard architecture.', descAr: 'مختبر تفاعلي لمحاكاة جلب وتنفيذ التعليمات في معمارية PIC18.', url: 'https://mohammed-saray.github.io/pic18-pipeline-simulator/', live: true },
+      { id: 'burnrate', cats: ['limits'], kind: 'CLI · Python', titleEn: 'burnrate', titleAr: 'burnrate', descEn: 'Forecast when Claude Code and Codex CLI will hit 5-hour and weekly limits.', descAr: 'توقّع متى ستصل Claude Code وCodex CLI لحدود الـ٥ ساعات والأسبوع.', url: 'https://github.com/mohammed-saray/burnrate', live: false },
+      { id: 'context-diet', cats: ['limits'], kind: 'CLI · Python', titleEn: 'context-diet', titleAr: 'context-diet', descEn: 'Spot token bloat in CLAUDE.md, AGENTS.md, and GEMINI.md.', descAr: 'اكتشف التضخّم في ملفات التعليمات الذي تدفع ثمنه في كل رسالة.', url: 'https://github.com/mohammed-saray/context-diet', live: false },
+      { id: 'mcp-token-audit', cats: ['limits'], kind: 'CLI · Python', titleEn: 'mcp-token-audit', titleAr: 'mcp-token-audit', descEn: 'Measure token overhead added by each MCP server definition.', descAr: 'قِس عدد التوكنز التي يضيفها كل خادم MCP لكل طلب.', url: 'https://github.com/mohammed-saray/mcp-token-audit', live: false },
+      { id: 'ai-handoff', cats: ['limits'], kind: 'CLI · Python', titleEn: 'ai-handoff', titleAr: 'ai-handoff', descEn: 'Generate clean handoff files when you hit a quota mid-task.', descAr: 'أنشئ ملف تسليم مرتّب عند انتهاء الحصة لإكمال المهمة في نموذج آخر.', url: 'https://github.com/mohammed-saray/ai-handoff', live: false },
+      { id: 'ai-error-decoder', cats: ['limits'], kind: 'CLI · Python', titleEn: 'ai-error-decoder', titleAr: 'ai-error-decoder', descEn: 'Decode Claude, OpenAI, or Gemini API errors into cause, reset time, and fix.', descAr: 'فسّر أخطاء واجهات الذكاء الاصطناعي لمعرفة السبب ووقت التجدّد والحل.', url: 'https://github.com/mohammed-saray/ai-error-decoder', live: false },
+      { id: 'ratelimit-retry', cats: ['limits'], kind: 'Library · JS', titleEn: 'ratelimit-retry', titleAr: 'ratelimit-retry', descEn: 'Provider-aware retry logic that never retries on billing errors.', descAr: 'إعادة محاولة ذكية تحترم ترويسات المزوّدين ولا تعيد المحاولة عند أخطاء الفوترة.', url: 'https://github.com/mohammed-saray/ratelimit-retry', live: false },
+      { id: 'logslim', cats: ['limits'], kind: 'CLI · Python', titleEn: 'logslim', titleAr: 'logslim', descEn: 'Compress logs and stack traces before pasting into chat.', descAr: 'قلّص السجلات وتتبع الأخطاء قبل لصقها مع الحفاظ على الإشارة المهمة.', url: 'https://github.com/mohammed-saray/logslim', live: false },
+      { id: 'chunkwise', cats: ['limits'], kind: 'CLI · Python', titleEn: 'chunkwise', titleAr: 'chunkwise', descEn: 'Split large files into token-budgeted chunks with continuation prompts.', descAr: 'قسّم الملفات الكبيرة إلى أجزاء مضبوطة بالتوكنز مع برومبت متابعة.', url: 'https://github.com/mohammed-saray/chunkwise', live: false },
+      { id: 'chat-export-md', cats: ['limits'], kind: 'CLI · Python', titleEn: 'chat-export-md', titleAr: 'chat-export-md', descEn: 'Convert ChatGPT, Claude, and Gemini exports into clean Markdown.', descAr: 'حوّل صادرات محادثات ChatGPT وClaude وGemini إلى Markdown نظيف.', url: 'https://github.com/mohammed-saray/chat-export-md', live: false },
+      { id: 'prompt-hub', cats: ['skills'], kind: 'Prompts', titleEn: 'Prompt Engineering Hub', titleAr: 'Prompt Engineering Hub', descEn: 'Long-context XML templates and structured reasoning workflows.', descAr: 'قوالب XML للسياقات الطويلة ومسارات تفكير منظّمة.', url: 'https://github.com/mohammed-saray/ai-prompt-engineering-hub', live: false },
+      { id: 'codex-bridge', cats: ['skills'], kind: 'Windows', titleEn: 'Codex Desktop Bridge', titleAr: 'Codex Desktop Bridge', descEn: 'Tool advisor and PowerShell workflow shortcuts for Codex on Windows.', descAr: 'مرشد أدوات واختصارات PowerShell لسير عمل Codex على ويندوز.', url: 'https://github.com/mohammed-saray/codex-desktop-bridge', live: false }
+    ];
+
+    const root = document.documentElement;
+    const nav = document.getElementById('primary-nav');
+    const menuBtn = document.getElementById('menu-toggle');
+    const drawer = document.getElementById('projects-drawer');
+    const grid = document.getElementById('projects-grid');
+    const statusEl = document.getElementById('filter-status');
+    const launchers = [...document.querySelectorAll('.cat-launcher')];
+    const modal = document.getElementById('project-modal');
+    let activeCat = null;
+    let lastTrigger = null;
+
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    function setLang(lang) {
+      const safe = lang === 'ar' ? 'ar' : 'en';
+      root.lang = safe;
+      root.dir = safe === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = safe === 'ar' ? 'EN' : 'عربي';
+      if (activeCat) updateStatus(grid.children.length);
+    }
+
+    function updateStatus(count) {
+      statusEl.textContent = root.lang === 'ar'
+        ? `يعرض ${count} من أصل ١٥ مشروعاً — اضغط على أي بطاقة للتفاصيل`
+        : `Showing ${count} of 15 projects — click any card for details`;
+    }
+
+    function renderDrawer(cat) {
+      if (activeCat === cat && !drawer.hidden) {
+        collapseDrawer();
+        return;
+      }
+      activeCat = cat;
+      launchers.forEach((btn) => {
+        const isCurrent = btn.dataset.cat === cat;
+        btn.setAttribute('aria-expanded', String(isCurrent));
+        btn.querySelector('.cat-icon').textContent = isCurrent ? '−' : '+';
+      });
+      const list = cat === 'all' ? PROJECTS : PROJECTS.filter((p) => p.cats.includes(cat));
+      grid.innerHTML = list.map((p, idx) => `
+        <button class="project-compact" type="button" data-id="${p.id}">
+          <div>
+            <div class="pc-meta">
+              <span class="latin-mono">${String(idx + 1).padStart(2, '0')}</span>
+              <span>·</span>
+              <span class="latin-mono">${p.kind}</span>
+            </div>
+            <h3 class="pc-title">
+              <span data-l="en">${p.titleEn}</span>
+              <span data-l="ar">${p.titleAr}</span>
+            </h3>
+          </div>
+          <span class="pc-arrow dir-arrow" aria-hidden="true">↗</span>
+        </button>
+      `).join('');
+      drawer.hidden = false;
+      updateStatus(list.length);
+    }
+
+    function collapseDrawer() {
+      activeCat = null;
+      drawer.hidden = true;
+      launchers.forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('.cat-icon').textContent = '+';
+      });
+    }
+
+    launchers.forEach((btn) => btn.addEventListener('click', () => renderDrawer(btn.dataset.cat)));
+    document.getElementById('close-drawer').addEventListener('click', collapseDrawer);
+
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.project-compact');
+      if (!card) return;
+      const p = PROJECTS.find((item) => item.id === card.dataset.id);
+      if (!p) return;
+      lastTrigger = card;
+      document.getElementById('modal-meta').textContent = p.kind;
+      document.getElementById('modal-preview').textContent = `[ ${p.live ? '16:9 WebP Screenshot' : 'Inline SVG Artwork'} · ${p.id} ]`;
+      document.getElementById('modal-title').innerHTML = `<span data-l="en">${p.titleEn}</span><span data-l="ar">${p.titleAr}</span>`;
+      document.getElementById('modal-desc').innerHTML = `<span data-l="en">${p.descEn}</span><span data-l="ar">${p.descAr}</span>`;
+      document.getElementById('modal-actions').innerHTML = `
+        <a class="btn-primary" href="${p.url}" target="_blank" rel="noopener">
+          <span data-l="en">${p.live ? 'Open live app' : 'View on GitHub'}</span>
+          <span data-l="ar">${p.live ? 'افتح التطبيق الحي' : 'عرض على GitHub'}</span>
+          <span class="dir-arrow" aria-hidden="true">↗</span>
+        </a>
+      `;
+      modal.showModal();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', () => { if (lastTrigger) lastTrigger.focus(); });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      setLang(root.lang === 'ar' ? 'en' : 'ar');
+    });
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    });
+  </script>
+</body>
+  </html>

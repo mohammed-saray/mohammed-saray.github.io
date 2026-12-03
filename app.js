@@ -24,6 +24,8 @@
     },
     {
       id: 'khatwa',
+      summaryAr: 'تعلّم أساسيات البرمجة بأمثلة تفاعلية.',
+      summaryEn: 'Learn programming basics through interactive examples.',
       title: 'خُطوة · Khatwa',
       ltrTitle: false,
       categories: ['live'],
@@ -42,6 +44,8 @@
     },
     {
       id: 'ai-reset-clock',
+      summaryAr: 'تابع موعد رجوع رصيد أدوات الذكاء الاصطناعي بتوقيتك.',
+      summaryEn: 'Track AI quota resets with countdowns in your timezone.',
       title: 'AI Reset Clock',
       ltrTitle: true,
       categories: ['limits', 'live'],
@@ -117,6 +121,8 @@
     },
     {
       id: 'ai-handoff',
+      summaryAr: 'كمّل شغلك بذكاء ثاني بعد نفاد الرصيد، بدون ما يضيع السياق.',
+      summaryEn: 'Continue in another AI when your quota runs out, without losing context.',
       title: 'ai-handoff',
       ltrTitle: true,
       categories: ['limits'],
@@ -156,6 +162,8 @@
     },
     {
       id: 'logslim',
+      summaryAr: 'صغّر السجلات ورسائل الأخطاء للمحادثة، بنفس المعلومة وتوكنز أقل.',
+      summaryEn: 'Shrink logs and stack traces for chat without losing useful context.',
       title: 'logslim',
       ltrTitle: true,
       categories: ['limits'],
@@ -430,10 +438,19 @@
       ? `<a class="card-link-muted" href="${project.secondaryUrl}" target="_blank" rel="noopener noreferrer"><span data-l="ar">${project.secondaryLabelAr}</span><span data-l="en">${project.secondaryLabelEn}</span> ${arrowSvg()}</a>`
       : '';
 
-    const article = document.createElement('article');
-    article.className = 'project-card reveal';
+    const article = document.createElement('details');
+    article.className = 'project-card';
+    article.dataset.project = project.id;
     article.dataset.cats = project.categories.join(',');
+    const summaryAr = project.summaryAr || project.descAr;
+    const summaryEn = project.summaryEn || project.descEn;
     article.innerHTML = `
+      <summary class="card-summary">
+        <h3 class="card-title ${project.ltrTitle ? 'card-title-ltr' : ''}">${project.title}</h3>
+        <span class="card-desc"><span data-l="ar">${summaryAr}</span><span data-l="en">${summaryEn}</span></span>
+        <span class="disclosure-indicator" aria-hidden="true">+</span>
+      </summary>
+      <div class="card-details">
       <div class="card-media">
         ${mediaHtml}
         <span class="card-index" aria-hidden="true">${num}</span>
@@ -442,7 +459,6 @@
         <div class="card-meta-row">
           ${kindHtml}
         </div>
-        <h3 class="card-title ${project.ltrTitle ? 'card-title-ltr' : ''}">${project.title}</h3>
         <p class="card-desc">
           <span data-l="ar">${project.descAr}</span>
           <span data-l="en">${project.descEn}</span>
@@ -455,6 +471,7 @@
           </a>
           ${secondaryLink}
         </div>
+      </div>
       </div>
     `;
     return article;
@@ -509,11 +526,8 @@
     });
     window.matchMedia('(min-width: 860px)').addEventListener('change', closeMenu);
 
-    const mobile = window.matchMedia('(max-width: 760px)');
-    const showProjects = $('#show-projects');
-    let expanded = false;
     // Filter state & counts
-    let activeFilter = 'all';
+
     const filterButtons = $$('.filter-btn');
     const filterStatus = $('#filter-status');
 
@@ -527,34 +541,22 @@
     }
 
     function applyFilter(filterKey) {
-      activeFilter = filterKey;
       let shown = 0;
-      let limited = false;
       $$('.project-card', grid).forEach((card) => {
         const cats = (card.dataset.cats || '').split(',');
-        const match = filterKey === 'all' || cats.includes(filterKey);
-        const visible = match && (filterKey !== 'all' || !mobile.matches || expanded || shown < 6);
-        if (match && !visible) limited = true;
+        const visible = filterKey === 'all' || cats.includes(filterKey);
         card.classList.toggle('is-hidden', !visible);
         if (visible) {
           shown += 1;
-          card.classList.add('is-visible');
         }
       });
 
       filterButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.filter === filterKey));
       });
-      showProjects.hidden = !limited;
       updateFilterStatus(shown);
     }
 
-    showProjects.addEventListener('click', () => {
-      expanded = true;
-      applyFilter(activeFilter);
-      grid.children[6]?.querySelector('a')?.focus();
-    });
-    mobile.addEventListener('change', () => applyFilter(activeFilter));
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
     });
@@ -718,6 +720,6 @@
       window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
     }
 
-    applyFilter(activeFilter);
+    applyFilter('all');
   });
 })();

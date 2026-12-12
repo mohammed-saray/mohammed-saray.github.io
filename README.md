@@ -7,7 +7,7 @@ AI developer building Claude Code skills, MCP integrations, and open-source tool
 ## Featured projects
 
 - **[ReelVet](https://github.com/mohammed-saray/reelvet)**: a Claude Code skill that vets AI-tool reels before you trust them ([Arabic guide](https://github.com/mohammed-saray/reelvet/blob/main/README.ar.md)).
-- **[خُطوة · Khatwa](https://mohammed-saray.github.io/khatwa/)** ([repo](https://github.com/mohammed-saray/khatwa)): interactive lab that teaches programming basics with animated scenes and Python & JavaScript examples.
+- **[خُطوة · Khatwa](https://khatwa-lab.github.io/)** ([repo](https://github.com/khatwa-lab/khatwa-lab.github.io)): interactive lab that teaches programming basics with animated scenes and Python & JavaScript examples.
 - **[AI Reset Clock](https://mohammed-saray.github.io/ai-reset-clock/)** ([repo](https://github.com/mohammed-saray/ai-reset-clock)): live quota reset countdowns for Claude, ChatGPT/Codex, and Gemini in your timezone.
 - **[PIC18 Simulator](https://mohammed-saray.github.io/pic18-pipeline-simulator/)** ([repo](https://github.com/mohammed-saray/pic18-pipeline-simulator)): interactive teaching lab for PIC18 instruction fetch, execution, and Harvard architecture.
 

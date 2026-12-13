@@ -9,6 +9,7 @@
   const PROJECTS = [
     {
       id: 'reelvet',
+      license: 'MIT',
       title: 'ReelVet',
       ltrTitle: true,
       categories: ['skills'],
@@ -24,6 +25,7 @@
     },
     {
       id: 'khatwa',
+      license: 'MIT',
       summaryAr: 'تعلّم أساسيات البرمجة بأمثلة تفاعلية.',
       summaryEn: 'Learn programming basics through interactive examples.',
       title: 'خُطوة · Khatwa',
@@ -38,9 +40,9 @@
       secondaryUrl: 'https://github.com/khatwa-lab/khatwa-lab.github.io',
       secondaryLabelAr: 'GitHub',
       secondaryLabelEn: 'GitHub',
-      shot: 'assets/shots/khatwa.webp',
-      altAr: 'لقطة حقيقية لمختبر خُطوة لتعليم أساسيات البرمجة',
-      altEn: 'Live screenshot of Khatwa interactive programming lab'
+      shot: 'assets/shots/khatwa-python-trace.webp',
+      altAr: 'لقطة من محاكي خُطوة تعرض تتبّع تنفيذ Python',
+      altEn: 'Khatwa simulator showing an executed Python trace'
     },
     {
       id: 'ai-reset-clock',
@@ -48,7 +50,8 @@
       summaryEn: 'Track AI quota resets with countdowns in your timezone.',
       title: 'AI Reset Clock',
       ltrTitle: true,
-      categories: ['limits', 'live'],
+      archived: true,
+      categories: ['limits', 'live', 'archived'],
       live: true,
       kindAr: 'تطبيق مباشر',
       kindEn: 'Live App',
@@ -121,6 +124,7 @@
     },
     {
       id: 'ai-handoff',
+      license: 'MIT',
       summaryAr: 'كمّل شغلك بذكاء ثاني بعد نفاد الرصيد، بدون ما يضيع السياق.',
       summaryEn: 'Continue in another AI when your quota runs out, without losing context.',
       title: 'ai-handoff',
@@ -179,7 +183,8 @@
       id: 'chunkwise',
       title: 'chunkwise',
       ltrTitle: true,
-      categories: ['limits'],
+      archived: true,
+      categories: ['limits', 'archived'],
       kindAr: 'CLI · Python',
       kindEn: 'CLI · Python',
       latinKind: true,
@@ -205,7 +210,8 @@
       id: 'prompt-hub',
       title: 'Prompt Engineering Hub',
       ltrTitle: true,
-      categories: ['skills'],
+      archived: true,
+      categories: ['skills', 'archived'],
       kindAr: 'Prompts',
       kindEn: 'Prompts',
       latinKind: true,
@@ -226,7 +232,9 @@
       descEn: 'Tool advisor and workflow planner for Codex on Windows, with PowerShell shortcuts.',
       url: 'https://github.com/mohammed-saray/codex-desktop-bridge',
       art: 'codex-bridge'
-    }
+    },
+    {"id":"m7ai-cut","title":"M7AI Cut","ltrTitle":true,"categories":["forks"],"kindAr":"نسخة متفرعة","kindEn":"Fork","license":"MIT","descAr":"نسخة متفرعة من FreeCut، محرّر فيديو متعدد المسارات يعمل في المتصفح.","descEn":"A fork of FreeCut, a multi-track video editor that runs in the browser.","url":"https://github.com/mohammed-saray/m7ai-cut","secondaryUrl":"https://freecut.net/","secondaryLabelAr":"المشروع الأصلي","secondaryLabelEn":"Upstream","art":"context-diet"},
+    {"id":"aec-model-bridge","title":"AEC Model Bridge","ltrTitle":true,"categories":["forks"],"kindAr":"نسخة متفرعة","kindEn":"Fork","license":"GPL-3.0","descAr":"نسخة متفرعة من أداة تربط مساعدات الذكاء الاصطناعي بنماذج Revit.","descEn":"A fork of a tool that connects AI assistants to Revit models.","url":"https://github.com/mohammed-saray/aec-model-bridge","secondaryUrl":"https://github.com/Sam-AEC/aec-model-bridge","secondaryLabelAr":"المشروع الأصلي","secondaryLabelEn":"Upstream","art":"codex-bridge"}
   ];
 
   /* Original, theme-adaptive SVG technical artworks (each tailored to its project) */
@@ -458,6 +466,8 @@
       <div class="card-body">
         <div class="card-meta-row">
           ${kindHtml}
+          ${project.license ? `<span class="card-kind"><span data-l="ar">مفتوح المصدر · ${project.license}</span><span data-l="en">Open source · ${project.license}</span></span>` : ""}
+          ${project.archived ? `<span class="card-kind"><span data-l="ar">مؤرشف</span><span data-l="en">Archived</span></span>` : ""}
         </div>
         <p class="card-desc">
           <span data-l="ar">${project.descAr}</span>
@@ -501,7 +511,7 @@
       reelvetArtHost.innerHTML = renderArt('reelvet');
     }
 
-    // Render all 15 projects into the filterable grid
+    // Render the selected projects into the filterable grid
     const grid = $('#projects-grid');
     if (grid) {
       const frag = document.createDocumentFragment();
@@ -530,6 +540,7 @@
 
     const filterButtons = $$('.filter-btn');
     const filterStatus = $('#filter-status');
+    filterButtons.forEach(btn => { const key = btn.dataset.filter; btn.querySelector(".filter-count").textContent = PROJECTS.filter(p => key === "all" || p.categories.includes(key)).length; });
 
     function updateFilterStatus(visibleCount) {
       if (!filterStatus) return;
@@ -632,8 +643,71 @@
         const next = root.dataset.theme === 'light' ? 'dark' : 'light';
         applyTheme(next);
         storage.set('theme', next);
+        paintAccent();
       });
     }
+
+    // Accent color is independent of the page theme and stays in this browser.
+    const accentToggle = $('#accent-toggle');
+    const accentDialog = $('#accent-dialog');
+    const accentPicker = $('#accent-picker');
+    const presets = $$('[data-accent]', accentDialog);
+    const accentKey = 'portfolio.accent.v1';
+    const accentPattern = /^#[0-9a-f]{6}$/;
+    let accentChoice = storage.get(accentKey) || '';
+
+    function channelLuminance(rgb) {
+      const linear = rgb.map(value => {
+        const s = value / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+    }
+
+    function paintAccent() {
+      const isLight = root.dataset.theme === 'light';
+      const fallback = isLight ? '#c84312' : '#ff6b35';
+      const active = accentPattern.test(accentChoice);
+      accentPicker.value = active ? accentChoice : fallback;
+      presets.forEach(btn => btn.setAttribute('aria-pressed', String(active && btn.dataset.accent === accentChoice)));
+      const keys = ['--accent', '--accent-ink', '--accent-soft', '--accent-border', '--hero-glow'];
+      if (!active) {
+        keys.forEach(key => root.style.removeProperty(key));
+        return;
+      }
+      const source = accentChoice.slice(1).match(/../g).map(hex => parseInt(hex, 16));
+      const background = isLight ? [245, 242, 234] : [28, 28, 35];
+      const luma = channelLuminance(background);
+      const contrast = color => {
+        const other = channelLuminance(color);
+        return (Math.max(other, luma) + 0.05) / (Math.min(other, luma) + 0.05);
+      };
+      let rgb = source;
+      const target = isLight ? 0 : 255;
+      for (let i = 1; contrast(rgb) < 4.5 && i <= 100; i += 1) {
+        rgb = source.map(v => Math.round(v + (target - v) * i / 100));
+      }
+      const fill = rgb.join(', ');
+      const ink = channelLuminance(rgb) > 0.179 ? '#000000' : '#ffffff';
+      [`rgb(${fill})`, ink, `rgba(${fill}, 0.14)`, `rgba(${fill}, 0.38)`, `rgba(${fill}, 0.11)`]
+        .forEach((v, i) => root.style.setProperty(keys[i], v));
+    }
+
+    function chooseAccent(value) {
+      accentChoice = accentPattern.test(value) ? value : '';
+      storage.set(accentKey, accentChoice);
+      paintAccent();
+    }
+
+    if (typeof accentDialog.showModal === 'function') {
+      accentToggle.hidden = false;
+      accentToggle.addEventListener('click', () => accentDialog.showModal());
+      accentDialog.addEventListener('close', () => accentToggle.focus());
+    }
+    presets.forEach(btn => btn.addEventListener('click', () => chooseAccent(btn.dataset.accent)));
+    accentPicker.addEventListener('input', () => chooseAccent(accentPicker.value));
+    $('#accent-reset').addEventListener('click', () => chooseAccent(''));
+    paintAccent();
 
     // Copy install commands for ReelVet
     const copyBtn = $('#copy-reelvet');

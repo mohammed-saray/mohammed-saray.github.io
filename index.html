@@ -65,7 +65,7 @@
     } catch {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">
@@ -99,6 +99,7 @@
 
       <div class="header-controls">
         <button class="ctrl-btn" id="lang-toggle" type="button" lang="ar" aria-label="التبديل إلى اللغة العربية">عربي</button>
+        <button class="ctrl-btn ctrl-btn-icon accent-toggle" id="accent-toggle" type="button" aria-controls="accent-dialog" aria-haspopup="dialog" hidden title="Accent color"><span aria-hidden="true"></span><span class="accent-sr" data-l="ar">لون التمييز</span><span class="accent-sr" data-l="en">Accent color</span></button>
         <button class="ctrl-btn ctrl-btn-icon" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.9"/>
@@ -111,6 +112,24 @@
       </div>
     </div>
   </header>
+
+  <dialog id="accent-dialog" class="accent-dialog" aria-labelledby="accent-title">
+    <div class="accent-heading">
+      <h2 id="accent-title"><span data-l="ar">لون التمييز</span><span data-l="en">Accent color</span></h2>
+      <form method="dialog"><button class="ctrl-btn" type="submit"><span data-l="ar">تم</span><span data-l="en">Done</span></button></form>
+    </div>
+    <p class="accent-help"><span data-l="ar">يتغيّر لون الأزرار والروابط فقط، ويُحفظ اختيارك على هذا الجهاز.</span><span data-l="en">Change the accent on links and buttons. Your choice stays on this device.</span></p>
+    <div class="accent-presets">
+      <button class="ctrl-btn" type="button" data-accent="#9466ee"><span data-l="ar">بنفسجي</span><span data-l="en">Purple</span></button>
+      <button class="ctrl-btn" type="button" data-accent="#4186e8"><span data-l="ar">أزرق</span><span data-l="en">Blue</span></button>
+      <button class="ctrl-btn" type="button" data-accent="#229e89"><span data-l="ar">فيروزي</span><span data-l="en">Teal</span></button>
+    </div>
+    <div class="accent-actions">
+      <label for="accent-picker"><span data-l="ar">لون مخصص</span><span data-l="en">Custom color</span></label>
+      <input id="accent-picker" type="color" value="#ff6b35">
+      <button class="ctrl-btn" id="accent-reset" type="button"><span data-l="ar">استعادة الافتراضي</span><span data-l="en">Reset default</span></button>
+    </div>
+  </dialog>
 
   <main id="main">
     <!-- Hero -->
@@ -128,8 +147,8 @@
           </h1>
 
           <p class="hero-lead">
-            <span data-l="ar">١٥ مشروع مفتوح المصدر: أدوات طرفية، مهارات وكلاء، وتطبيقات تفاعلية.</span>
-            <span data-l="en">15 open-source tools, agent skills, and interactive web apps.</span>
+            <span data-l="ar">مختارات من مشاريعي العامة: أدوات طرفية، مهارات وكلاء، وتطبيقات تفاعلية.</span>
+            <span data-l="en">Selected public projects: command-line tools, agent skills, and interactive web apps.</span>
           </p>
 
           <div class="hero-actions">
@@ -235,7 +254,7 @@
             </summary>
             <div class="card-details">
             <div class="shot-frame">
-              <img src="assets/shots/khatwa.webp" width="960" height="600" loading="lazy" decoding="async" alt="لقطة حقيقية لمختبر خُطوة لتعليم أساسيات البرمجة" data-alt-ar="لقطة حقيقية لمختبر خُطوة لتعليم أساسيات البرمجة" data-alt-en="Live screenshot of Khatwa interactive programming lab">
+              <img src="assets/shots/khatwa-python-trace.webp" width="960" height="600" loading="lazy" decoding="async" alt="لقطة من محاكي خُطوة تعرض تتبّع تنفيذ Python" data-alt-ar="لقطة من محاكي خُطوة تعرض تتبّع تنفيذ Python" data-alt-en="Khatwa simulator showing an executed Python trace">
               <span class="live-badge"><span class="live-badge-dot" aria-hidden="true"></span><span data-l="ar">مباشر</span><span data-l="en">Live</span></span>
             </div>
             <div class="live-card-body">
@@ -243,6 +262,7 @@
                 <span data-l="ar">مختبر تفاعلي لتعلّم البرمجة عبر ٢٠ درسًا. شغّل JavaScript وPython وشاهد خطوات التنفيذ بالمشهد والمخطط. يدعم رسم مخططات C++ بدون تشغيل الكود.</span>
                 <span data-l="en">Learn programming in 20 interactive lessons. Run JavaScript and Python and follow each step in an animated scene and flowchart. Diagram C++ code without running it.</span>
               </p>
+              <p class="project-inventory"><span data-l="ar">مفتوح المصدر · MIT</span><span data-l="en">Open source · MIT</span></p>
               <div class="card-links">
                 <a class="card-link-primary" href="https://khatwa-lab.github.io/" target="_blank" rel="noopener noreferrer">
                   <span data-l="ar">افتح المختبر</span>
@@ -320,7 +340,7 @@
       </div>
     </section>
 
-    <!-- All Projects (Filterable Grid, 15 Real Projects, Visual on Every Card) -->
+    <!-- All Projects (Filterable project selection) -->
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="wrap">
         <div class="sec-header reveal">
@@ -336,11 +356,17 @@
           </div>
         </div>
 
+        <p class="project-inventory">
+          <span data-l="ar">GitHub الشخصي: ٢٠ مستودعًا عامًا · ٧ خاصة. المعرض يعرض مختارات، ومنها خُطوة من مستودع المنظمة.</span>
+          <span data-l="en">Personal GitHub: 20 public repositories · 7 private. This is a curated selection, including Khatwa from its organization.</span>
+          <a href="https://github.com/mohammed-saray?tab=repositories"><span data-l="ar">تصفّح المستودعات العامة</span><span data-l="en">Browse public repositories</span></a>
+        </p>
+
         <div class="filter-toolbar reveal">
           <div class="filter-tabs" role="group" aria-label="Filter projects">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
               <span data-l="ar">الكل</span><span data-l="en">All</span>
-              <span class="filter-count">15</span>
+              <span class="filter-count">17</span>
             </button>
             <button class="filter-btn" type="button" data-filter="limits" aria-pressed="false">
               <span data-l="ar">حدود الذكاء الاصطناعي</span><span data-l="en">AI Limits</span>
@@ -354,6 +380,8 @@
               <span data-l="ar">مهارات وسير عمل</span><span data-l="en">Skills &amp; Workflows</span>
               <span class="filter-count">3</span>
             </button>
+            <button class="filter-btn" type="button" data-filter="forks" aria-pressed="false"><span data-l="ar">متفرعة</span><span data-l="en">Forks</span><span class="filter-count">2</span></button>
+            <button class="filter-btn" type="button" data-filter="archived" aria-pressed="false"><span data-l="ar">مؤرشفة</span><span data-l="en">Archived</span><span class="filter-count">3</span></button>
           </div>
 
           <p class="filter-status" id="filter-status" aria-live="polite"></p>
@@ -521,6 +549,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

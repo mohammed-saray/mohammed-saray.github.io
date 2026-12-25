@@ -46,6 +46,7 @@ try {
   await loadCase(name);
   check(name+' portal and destinations',await evaluate("(()=>{const g=document.querySelector('.case-mini-orbit');const items=[...g.querySelectorAll('.app-tile')];return g.classList.contains('orbit-mode') && items.length>=3 && items.every(a=>a.getAttribute('href').startsWith('#')?!!document.getElementById(a.hash.slice(1)):a.href.startsWith('https://')&&a.target==='_blank'&&a.rel.includes('noopener')) && new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size===document.querySelectorAll('[id]').length})()"),true);
   check(name+' original central M7 link',await evaluate("(()=>{const a=document.getElementById('orbit-brand-sun');return !a.hidden&&a.href==='https://www.instagram.com/m7.ai.g/'&&a.target==='_blank'&&a.querySelector('img').naturalWidth>0})()"),true);
+  check(name+' original header and favicon',await evaluate("(()=>{const header=document.querySelector('.brand-mark img');const sun=document.querySelector('#orbit-brand-sun img');const icon=document.querySelector('link[rel=icon]');return header.naturalWidth===1254&&header.src===sun.src&&icon.href===sun.src&&icon.type==='image/png'&&header.alt===''&&document.querySelector('.brand [data-l=en]').textContent.includes('Mohammed Al-Saray')})()"),true);
   check(name+' no overflow desktop',await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),true);
  }
  await loadCase('khatwa');

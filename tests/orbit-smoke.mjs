@@ -46,8 +46,10 @@ try {
  check('Arabic viewport',await evaluate("[document.documentElement.lang,document.documentElement.dir,document.documentElement.scrollWidth<=document.documentElement.clientWidth+1]"),['ar','rtl',true]);
  check('initial M7 sun',await evaluate("!document.getElementById('orbit-brand-sun').hidden && !document.querySelector('.is-sun')"),true);
  check('original logo loaded',await evaluate("document.querySelector('#orbit-brand-sun img').naturalWidth===1254"),true);
+  check('original header and favicon',await evaluate("(()=>{const header=document.querySelector('.brand-mark img');const sun=document.querySelector('#orbit-brand-sun img');const icon=document.querySelector('link[rel=icon]');return header.naturalWidth===1254&&header.src===sun.src&&icon.href===sun.src&&icon.type==='image/png'&&header.alt===''&&document.querySelector('.brand [data-l=en]').textContent.includes('Mohammed Al-Saray')})()"),true);
  check('brand safe instagram link',await evaluate("(()=>{const el=document.getElementById('orbit-brand-sun');return [el.href,el.target,el.rel]})()"),['https://www.instagram.com/m7.ai.g/','_blank','noopener noreferrer']);
  check('transparent stage',await evaluate("((s)=>[s.backgroundColor,s.backgroundImage,s.borderTopWidth])(getComputedStyle(document.querySelector('.launcher-grid')))"),['rgba(0, 0, 0, 0)','none','0px']);
+ await rpc('Input.dispatchMouseEvent',{type:'mouseMoved',x:2,y:2});await wait(300);
  const before=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");
  await wait(350);
  const after=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");

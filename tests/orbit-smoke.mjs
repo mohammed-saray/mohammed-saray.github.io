@@ -59,6 +59,10 @@ try {
  check('open target matches selected',await evaluate("document.getElementById('orbit-open').href.endsWith('/projects/reelvet/')"),true);
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual pause aria state',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'true');
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual resume',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'false');
+ check('speed defaults 1x',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
+ await evaluate("document.querySelector('#orbit-speed').click()");check('speed 1.5x',await evaluate("document.querySelector('.speed-rate').textContent"),'1.5×');
+ await evaluate("document.querySelector('#orbit-speed').click()");check('speed 2x',await evaluate("document.querySelector('.speed-rate').textContent"),'2×');
+ await evaluate("document.querySelector('#orbit-speed').click()");check('speed wraps',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
  await evaluate("document.querySelector('[data-filter=live]').click()");check('filter three live apps',await evaluate("document.querySelectorAll('.app-tile:not(.is-hidden)').length"),3);check('filtered sun is visible',await evaluate("!document.querySelector('.is-sun').classList.contains('is-hidden')"),true);
  await evaluate("document.querySelector('[data-filter=all]').click()");await evaluate("document.querySelector('#orbit-mode-toggle').click()");check('grid mode preserved',await evaluate("!document.querySelector('.launcher-grid').classList.contains('orbit-mode')"),true);
  check('all 17 direct links',await evaluate("new Set([...document.querySelectorAll('.app-tile')].map(a=>a.href)).size"),17);

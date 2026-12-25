@@ -3,14 +3,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('launcher-grid');
   const mode = document.getElementById('orbit-mode-toggle');
   const pause = document.getElementById('orbit-pause');
+  const speed = document.getElementById('orbit-speed');
   const open = document.getElementById('orbit-open');
   const activeName = document.getElementById('orbit-project-name');
   const controls = document.querySelector('.orbit-controls');
-  if (!grid || !mode || !pause || !open || !activeName || !controls) return;
+  if (!grid || !mode || !pause || !speed || !open || !activeName || !controls) return;
   const tiles = [...grid.querySelectorAll('.app-tile')];
   const capable = matchMedia('(min-width: 880px) and (hover:hover) and (pointer:fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let preference = 'orbit', selected = tiles[0], running = false, paused = false;
+  const rates = [1, 1.5, 2];
+  let speedIndex = 0;
   let gridHovered = false, gridFocused = false, phase = 0, last = 0, frame = 0;
   const position = new Map();
   const visible = () => tiles.filter(tile => !tile.classList.contains('is-hidden'));
@@ -34,11 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     mode.setAttribute('aria-pressed',String(running));
     mode.querySelector('[data-l="ar"]').textContent = running ? 'عرض الشبكة' : 'عرض المدار';
     mode.querySelector('[data-l="en"]').textContent = running ? 'Grid view' : 'Orbit view';
+    mode.title=running?(lang()?'عرض الشبكة':'Grid view'):(lang()?'عرض المدار':'Orbit view');
+    mode.setAttribute('aria-label',mode.title);
     pause.hidden = !running || reduced.matches;
     pause.setAttribute('aria-pressed',String(paused));
     pause.querySelector('.orbit-pause-glyph').textContent=paused?'▶':'Ⅱ';
     pause.querySelector('[data-l="ar"]').textContent = paused ? 'استئناف الحركة' : 'إيقاف الحركة';
     pause.querySelector('[data-l="en"]').textContent = paused ? 'Resume motion' : 'Pause motion';
+    pause.title=paused?(lang()?'استئناف الحركة':'Resume motion'):(lang()?'إيقاف الحركة':'Pause motion');
+    pause.setAttribute('aria-label',pause.title);
+    speed.hidden=!running || reduced.matches;
+    speed.querySelector('.speed-rate').textContent=rates[speedIndex]+'×';
+    speed.title=(lang()?'سرعة الحركة ':'Motion speed ')+rates[speedIndex]+'×';
+    speed.setAttribute('aria-label',speed.title);
     open.hidden = !running || !selected;
     activeName.textContent = running && selected ? name(selected) : '';
     if (selected) open.href = selected.href;
@@ -56,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!running) return;
     const dt=Math.min(50, Math.max(0,now-last)); last=now;
     const moving = !(paused || gridHovered || gridFocused || document.hidden);
-    if (moving) phase += dt * .000095; // about 66 seconds per revolution
+    if (moving) phase += dt * .000095 * rates[speedIndex]; // base revolution about 66 seconds
     const others=visible().filter(t=>t!==selected);
     const innerCount = others.length > 8 ? Math.min(5, Math.ceil(others.length*.35)) : 0;
     const inner=others.slice(0,innerCount), outer=others.slice(innerCount);
@@ -91,6 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setMode();
   });
   pause.addEventListener('click',()=>{paused=!paused;sync();});
+  speed.addEventListener('click',()=>{speedIndex=(speedIndex+1)%rates.length;sync();});
   for(const tile of tiles) tile.addEventListener('click',event=>{
     if (!running || tile===selected || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0) return;
     event.preventDefault();selected=tile;sync();

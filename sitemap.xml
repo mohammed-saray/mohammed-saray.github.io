@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mohammed-saray.github.io/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mohammed-saray.github.io/projects/khatwa/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mohammed-saray.github.io/projects/reelvet/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mohammed-saray.github.io/projects/ai-utilities/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mohammed-saray.github.io/projects/codex-desktop-bridge/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/khatwa/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/reelvet/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ai-utilities/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/codex-desktop-bridge/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/pic18-simulator/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/burnrate/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/context-diet/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/mcp-token-audit/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ai-handoff/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ai-error-decoder/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ratelimit-retry/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/logslim/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/chat-export-md/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ai-reset-clock/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/chunkwise/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/prompt-hub/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/m7ai-cut/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/aec-model-bridge/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mohammed-saray.github.io/ai-reset-clock/</loc></url>
   <url><loc>https://mohammed-saray.github.io/pic18-pipeline-simulator/</loc></url>
 </urlset>

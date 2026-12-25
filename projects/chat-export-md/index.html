@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark" data-project-theme="ai-utilities">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>chat-export-md | Mohammed Al-Saray</title>
+  <meta name="description" content="Turn ChatGPT, Claude, and Gemini data exports into clean Markdown.">
+  <link rel="canonical" href="https://mohammed-saray.github.io/projects/chat-export-md/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a5f'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='20' fill='%23bfdbfe' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#090d12">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mohammed-saray.github.io/projects/chat-export-md/">
+  <meta property="og:title" content="chat-export-md | Mohammed Al-Saray">
+  <meta property="og:description" content="Turn ChatGPT, Claude, and Gemini data exports into clean Markdown.">
+  <meta property="og:image" content="https://mohammed-saray.github.io/og.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "chat-export-md",
+  "url": "https://mohammed-saray.github.io/projects/chat-export-md/",
+  "codeRepository": "https://github.com/mohammed-saray/chat-export-md",
+  "description": "Turn ChatGPT, Claude, and Gemini data exports into clean Markdown.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohammed Al-Saray",
+    "alternateName": "محمد السراي",
+    "url": "https://mohammed-saray.github.io/"
+  }
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <script>
+    try {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('theme');
+      root.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+      const paramLang = new URLSearchParams(location.search).get('lang');
+      const savedLang = localStorage.getItem('lang');
+      const lang = (paramLang === 'en' || paramLang === 'ar') ? paramLang : (savedLang === 'ar' ? 'ar' : 'en');
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    } catch {}
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css?v=7">
+</head>
+<body data-title-en="chat-export-md | Mohammed Al-Saray" data-title-ar="chat-export-md | محمد السراي">
+  <a class="skip-link" href="#main">
+    <span data-l="ar">تخطَّ إلى المحتوى</span>
+    <span data-l="en">Skip to content</span>
+  </a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18V6L10.5 13.5L17 6V18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20.5" cy="17.5" r="2.2" fill="var(--accent)"/>
+          </svg>
+        </span>
+        <span data-l="ar">محمد السراي<span class="brand-dot">.</span></span>
+        <span data-l="en">Mohammed Al-Saray<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-link is-active" href="../../#apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></a>
+        <a class="nav-link" href="../../#about"><span data-l="ar">عنّي</span><span data-l="en">About</span></a>
+        <a class="nav-link" href="../../#contact"><span data-l="ar">تواصل</span><span data-l="en">Contact</span></a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="ctrl-btn" id="lang-toggle" type="button" lang="ar" aria-label="التبديل إلى اللغة العربية">عربي</button>
+        <button class="ctrl-btn ctrl-btn-icon" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M12 2.5V5M12 19V21.5M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2.5 12H5M19 12H21.5M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 14.5A8.2 8.2 0 1 1 9.5 3.8a6.8 6.8 0 0 0 10.7 10.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="ctrl-btn" type="button" aria-controls="primary-nav" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span data-l="ar">القائمة</span><span data-l="en">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" data-mag-scope>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" class="project-row-title-ltr">chat-export-md</span>
+        </nav>
+
+        <div class="case-hero-grid">
+          <div>
+            <p class="sec-eyebrow">
+              <span data-l="ar">تحويل تصدير المحادثات إلى Markdown</span>
+              <span data-l="en">Portable Chat Archiving</span>
+            </p>
+            <h1 class="case-title project-row-title-ltr mag-heading"><span data-mag-target data-mag-max="1.06">chat-export-md</span></h1>
+            <p class="case-lead">
+              <span data-l="ar">يحوّل ملفات تصدير محادثات ChatGPT وClaude وGemini إلى ملفات Markdown نظيفة.</span>
+              <span data-l="en">Turn ChatGPT, Claude, and Gemini data exports into clean Markdown.</span>
+            </p>
+            <div class="case-tags">
+              <span class="case-tag case-tag-accent latin-mono">CLI · Python</span>
+              <span class="case-tag"><span data-l="ar">Markdown</span><span data-l="en">Markdown</span></span>
+              <span class="case-tag"><span data-l="ar">ChatGPT · Claude · Gemini</span><span data-l="en">ChatGPT · Claude · Gemini</span></span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/mohammed-saray/chat-export-md" target="_blank" rel="noopener noreferrer">
+                <span data-l="ar">عرض على GitHub</span>
+                <span data-l="en">View on GitHub</span>
+                <svg class="dir-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="../ai-utilities/">
+                <span data-l="ar">مجموعة الأدوات</span>
+                <span data-l="en">Toolkit overview</span>
+              </a>
+              <a class="btn btn-secondary" href="../../">
+                <span data-l="ar">كل التطبيقات</span>
+                <span data-l="en">All apps</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="case-media-frame reveal" data-art-slot="chat-export-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="case-grid-2 reveal">
+          <div class="case-panel">
+            <h3><span data-l="ar">الفكرة</span><span data-l="en">Purpose</span></h3>
+            <p>
+              <span data-l="ar">يحوّل ملفات التصدير الخام من منصات المحادثة إلى ملفات Markdown واضحة وسهلة الأرشفة والبحث محلياً.</span>
+              <span data-l="en">Converts raw platform conversation exports into clean, readable Markdown files suitable for archiving or searching locally.</span>
+            </p>
+          </div>
+          <div class="case-panel">
+            <h3><span data-l="ar">ضمن مجموعة أدوات الذكاء الاصطناعي</span><span data-l="en">Part of AI Developer Utilities</span></h3>
+            <p>
+              <span data-l="ar">أداة Python مستقلة ضمن مجموعة أدوات مطوّري الذكاء الاصطناعي.</span>
+              <span data-l="en">Standalone Python CLI inside the AI Developer Utilities collection.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <nav class="case-pager" aria-label="Project navigation">
+          <a class="pager-link" href="../logslim/">
+            <span class="pager-label"><span data-l="ar">المشروع السابق</span><span data-l="en">Previous project</span></span>
+            <span class="pager-title project-row-title-ltr">← logslim</span>
+          </a>
+          <a class="pager-link" href="../ai-reset-clock/">
+            <span class="pager-label"><span data-l="ar">المشروع التالي</span><span data-l="en">Next project</span></span>
+            <span class="pager-title project-row-title-ltr">AI Reset Clock →</span>
+          </a>
+        </nav>
+
+        <footer class="site-footer">
+          <span>© <span id="year" class="latin-mono">2026</span> <span data-l="ar">محمد السراي</span><span data-l="en">Mohammed Al-Saray</span></span>
+          <span class="latin-mono">HTML · CSS · JS · GitHub Pages</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../app.js?v=7" defer></script>
+</body>
+</html>

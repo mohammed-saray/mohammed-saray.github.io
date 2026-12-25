@@ -1,311 +1,11 @@
 /* ==========================================================================
-   Mohammed Al-Saray / محمد السراي — Portfolio Motion v2
+   Mohammed Al-Saray / محمد السراي — Portfolio Launcher v3
    Lightweight Vanilla JS · Zero dependencies · Accessible · Reduced-motion aware
-   Shared across index.html and dedicated /projects/* case study pages
+   Shared across index.html and dedicated /projects/* project pages
    ========================================================================== */
 
 (() => {
   'use strict';
-
-  const PROJECTS = [
-    {
-      id: 'khatwa',
-      license: 'MIT',
-      title: 'خُطوة · Khatwa',
-      ltrTitle: false,
-      categories: ['live'],
-      live: true,
-      kindAr: 'تطبيق مباشر',
-      kindEn: 'Live App',
-      summaryAr: 'مختبر تفاعلي من ٢٠ درساً لتعلّم أساسيات البرمجة.',
-      summaryEn: 'Interactive 20-lesson lab for programming basics.',
-      descAr: 'مختبر تفاعلي لتعلّم البرمجة عبر ٢٠ درساً. شغّل JavaScript وPython وشاهد خطوات التنفيذ بالمشهد والمخطط. يدعم رسم مخططات C++ بدون تشغيل الكود.',
-      descEn: 'Learn programming in 20 interactive lessons. Run JavaScript and Python and follow each step in an animated scene and flowchart. Diagram C++ code without running it.',
-      url: 'https://khatwa-lab.github.io/',
-      secondaryUrl: 'https://github.com/khatwa-lab/khatwa-lab.github.io',
-      secondaryLabelAr: 'GitHub',
-      secondaryLabelEn: 'GitHub',
-      caseUrl: 'projects/khatwa/',
-      shot: 'assets/shots/khatwa-python-trace.webp',
-      altAr: 'لقطة من محاكي خُطوة تعرض تتبّع تنفيذ Python',
-      altEn: 'Khatwa simulator showing an executed Python trace'
-    },
-    {
-      id: 'reelvet',
-      license: 'MIT',
-      title: 'ReelVet',
-      ltrTitle: true,
-      categories: ['skills'],
-      kindAr: 'مهارة Claude Code',
-      kindEn: 'Claude Code Skill',
-      summaryAr: 'يفحص ريلز وتيك توك أدوات الذكاء الاصطناعي قبل أن تثق بها أو تنصّبها.',
-      summaryEn: 'Vets AI-tool Reels and TikToks before you trust or install them.',
-      descAr: 'تحط رابط ريلز أو تيك توك يروّج لأدوات ذكاء اصطناعي، وClaude يفحصها عبر الكابشن أو تحويل الصوت محلياً ثم التحقق من GitHub وSkillSpector دون تنصيب إلا بموافقتك.',
-      descEn: 'Paste a Reel, TikTok, or Short promoting AI tools: reads captions or transcribes locally, verifies GitHub facts and security via SkillSpector, and installs nothing without approval.',
-      url: 'https://github.com/mohammed-saray/reelvet',
-      secondaryUrl: 'https://github.com/mohammed-saray/reelvet/blob/main/README.ar.md',
-      secondaryLabelAr: 'الشرح بالعربي',
-      secondaryLabelEn: 'Arabic guide',
-      caseUrl: 'projects/reelvet/',
-      art: 'reelvet'
-    },
-    {
-      id: 'codex-bridge',
-      title: 'Codex Desktop Bridge',
-      ltrTitle: true,
-      categories: ['skills'],
-      kindAr: 'Windows',
-      kindEn: 'Windows',
-      latinKind: true,
-      summaryAr: 'مستشار أدوات ومخطط سير عمل لـ Codex على Windows.',
-      summaryEn: 'Tool advisor and workflow planner for Codex on Windows.',
-      descAr: 'مستشار أدوات ومخطط سير عمل لـ Codex على Windows، مع اختصارات PowerShell لاكتشاف المهارات والإضافات وتوضيح المتطلبات والتكاليف.',
-      descEn: 'AI tool advisor and workflow planner for Codex on Windows, with PowerShell shortcuts to discover skills and plugins, clarify requirements and costs, and guide tasks.',
-      url: 'https://github.com/mohammed-saray/codex-desktop-bridge',
-      caseUrl: 'projects/codex-desktop-bridge/',
-      art: 'codex-bridge'
-    },
-    {
-      id: 'pic18-simulator',
-      title: 'PIC18 Simulator',
-      ltrTitle: true,
-      categories: ['live'],
-      live: true,
-      kindAr: 'تطبيق مباشر',
-      kindEn: 'Live App',
-      summaryAr: 'مختبر تعليمي تفاعلي لمعمارية هارفارد وجلب وتنفيذ التعليمات في PIC18.',
-      summaryEn: 'Interactive teaching lab for PIC18 fetch, execution, and Harvard architecture.',
-      descAr: 'مختبر تعليمي تفاعلي يشرح جلب التعليمات وتنفيذها ومعمارية هارفارد بمعالج PIC18.',
-      descEn: 'Interactive teaching lab for PIC18 instruction fetch, execution, and Harvard architecture.',
-      url: 'https://mohammed-saray.github.io/pic18-pipeline-simulator/',
-      secondaryUrl: 'https://github.com/mohammed-saray/pic18-pipeline-simulator',
-      secondaryLabelAr: 'GitHub',
-      secondaryLabelEn: 'GitHub',
-      shot: 'assets/shots/pic18-simulator.webp',
-      altAr: 'لقطة حقيقية لمحاكي معالج PIC18 ومعمارية هارفارد',
-      altEn: 'Live screenshot of PIC18 Pipeline Lab simulator'
-    },
-    {
-      id: 'burnrate',
-      title: 'burnrate',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يتوقّع متى تصل حدود الخمس ساعات والأسبوع في Claude Code وCodex CLI.',
-      summaryEn: 'Forecast Claude Code and Codex CLI 5-hour and weekly limits.',
-      descAr: 'يتوقّع متى يوصل Claude Code وCodex CLI لحد الخمس ساعات والحد الأسبوعي، من السجلات المحلية.',
-      descEn: 'Forecast when Claude Code and Codex CLI will hit their 5-hour and weekly limits, from local logs.',
-      url: 'https://github.com/mohammed-saray/burnrate',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'burnrate'
-    },
-    {
-      id: 'context-diet',
-      title: 'context-diet',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يكشف الحشو في ملفات CLAUDE.md وAGENTS.md وGEMINI.md.',
-      summaryEn: 'Find token bloat in CLAUDE.md, AGENTS.md, and GEMINI.md.',
-      descAr: 'يكشف الحشو في ملفات CLAUDE.md وAGENTS.md وGEMINI.md التي تدفع توكنزها مع كل رسالة.',
-      descEn: 'Find the bloat in CLAUDE.md, AGENTS.md, and GEMINI.md that you pay for on every message.',
-      url: 'https://github.com/mohammed-saray/context-diet',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'context-diet'
-    },
-    {
-      id: 'mcp-token-audit',
-      title: 'mcp-token-audit',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يقيس تكلفة التوكنز التي يضيفها كل سيرفر MCP لكل طلب.',
-      summaryEn: 'Measure token overhead added by each MCP server.',
-      descAr: 'يقيس كم توكن يضيف كل سيرفر MCP لكل طلب بسبب تعريفات أدواته.',
-      descEn: 'Measure how many tokens each MCP server\'s tool definitions add to every request.',
-      url: 'https://github.com/mohammed-saray/mcp-token-audit',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'mcp-token-audit'
-    },
-    {
-      id: 'ai-handoff',
-      license: 'MIT',
-      title: 'ai-handoff',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'أنشئ ملف تسليم لإكمال المهمة في نموذج آخر بدون فقدان السياق.',
-      summaryEn: 'Generate a handoff file to continue in another AI without losing context.',
-      descAr: 'خلص رصيدك بنص الشغل؟ يسوي ملف تسليم حتى تكمل بذكاء ثاني بدون ما يضيع السياق.',
-      descEn: 'Hit a limit mid-task? Generate a handoff file and continue in another AI without losing context.',
-      url: 'https://github.com/mohammed-saray/ai-handoff',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'ai-handoff'
-    },
-    {
-      id: 'ai-error-decoder',
-      title: 'ai-error-decoder',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يفسّر أخطاء API من Claude وOpenAI وGemini ويعرض السبب والحل.',
-      summaryEn: 'Decode Claude, OpenAI, and Gemini API errors with cause and fix.',
-      descAr: 'الصق أي خطأ API من Claude أو OpenAI أو Gemini، ويطلعلك السبب ووقت رجوع الرصيد والحل.',
-      descEn: 'Paste any Claude, OpenAI, or Gemini API error and get the cause, reset time, and fix.',
-      url: 'https://github.com/mohammed-saray/ai-error-decoder',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'ai-error-decoder'
-    },
-    {
-      id: 'ratelimit-retry',
-      title: 'ratelimit-retry',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'Library · JS',
-      kindEn: 'Library · JS',
-      latinKind: true,
-      summaryAr: 'مكتبة إعادة محاولة تحترم ترويسات كل مزوّد وتتجنب أخطاء الفوترة.',
-      summaryEn: 'Provider-aware retry helper that never retries billing errors.',
-      descAr: 'يعيد طلبات Anthropic وOpenAI وGemini مثل ما يطلب كل مزوّد، وما يعيد أخطاء الفوترة أبد.',
-      descEn: 'Retry Anthropic, OpenAI, and Gemini calls the way each provider asks, never on billing errors.',
-      url: 'https://github.com/mohammed-saray/ratelimit-retry',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'ratelimit-retry'
-    },
-    {
-      id: 'logslim',
-      title: 'logslim',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يصغّر السجلات وتتبع الأخطاء قبل لصقها في المحادثة بتوكنز أقل.',
-      summaryEn: 'Shrink logs and stack traces for chat with fewer tokens.',
-      descAr: 'يصغّر السجلات ورسائل الأخطاء قبل ما تلصقها بالمحادثة. نفس المعلومة بتوكنز أقل.',
-      descEn: 'Shrink logs and stack traces before pasting them into a chat. Same signal, fewer tokens.',
-      url: 'https://github.com/mohammed-saray/logslim',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'logslim'
-    },
-    {
-      id: 'chat-export-md',
-      title: 'chat-export-md',
-      ltrTitle: true,
-      categories: ['limits'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يحوّل تصدير محادثات ChatGPT وClaude وGemini إلى Markdown نظيف.',
-      summaryEn: 'Convert ChatGPT, Claude, and Gemini exports into clean Markdown.',
-      descAr: 'يحوّل تصدير محادثات ChatGPT وClaude وGemini لملفات Markdown نظيفة.',
-      descEn: 'Turn ChatGPT, Claude, and Gemini data exports into clean Markdown.',
-      url: 'https://github.com/mohammed-saray/chat-export-md',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'chat-export-md'
-    },
-    {
-      id: 'ai-reset-clock',
-      title: 'AI Reset Clock',
-      ltrTitle: true,
-      archived: true,
-      categories: ['limits', 'live', 'archived'],
-      live: true,
-      kindAr: 'تطبيق مباشر',
-      kindEn: 'Live App',
-      summaryAr: 'عدّاد تنازلي بتوقيتك لموعد رجوع رصيد أدوات الذكاء الاصطناعي.',
-      summaryEn: 'Timezone countdowns for AI quota resets.',
-      descAr: 'متى يرجع رصيد Claude وChatGPT وGemini؟ عدّاد تنازلي بتوقيتك.',
-      descEn: 'When does your Claude, ChatGPT, or Gemini quota reset? Countdowns in your timezone.',
-      url: 'https://mohammed-saray.github.io/ai-reset-clock/',
-      secondaryUrl: 'https://github.com/mohammed-saray/ai-reset-clock',
-      secondaryLabelAr: 'GitHub',
-      secondaryLabelEn: 'GitHub',
-      caseUrl: 'projects/ai-utilities/',
-      shot: 'assets/shots/ai-reset-clock.webp',
-      altAr: 'لقطة حقيقية لتطبيق AI Reset Clock لعدّادات رجوع الرصيد',
-      altEn: 'Live screenshot of AI Reset Clock quota countdowns'
-    },
-    {
-      id: 'chunkwise',
-      title: 'chunkwise',
-      ltrTitle: true,
-      archived: true,
-      categories: ['limits', 'archived'],
-      kindAr: 'CLI · Python',
-      kindEn: 'CLI · Python',
-      latinKind: true,
-      summaryAr: 'يقسّم الملفات الكبيرة إلى قطع وفق ميزانية التوكنز.',
-      summaryEn: 'Split large files into token-budgeted chunks.',
-      descAr: 'يقسّم الملفات والمشاريع الكبيرة لقطع على قد ميزانية التوكنز، ويا برومبت تكملة لكل قطعة.',
-      descEn: 'Split big files and codebases into token-budgeted chunks with continuation prompts.',
-      url: 'https://github.com/mohammed-saray/chunkwise',
-      caseUrl: 'projects/ai-utilities/',
-      art: 'chunkwise'
-    },
-    {
-      id: 'prompt-hub',
-      title: 'Prompt Engineering Hub',
-      ltrTitle: true,
-      archived: true,
-      categories: ['skills', 'archived'],
-      kindAr: 'Prompts',
-      kindEn: 'Prompts',
-      latinKind: true,
-      summaryAr: 'قوالب برومبتات نظام وXML للسياق الطويل.',
-      summaryEn: 'System prompts and long-context XML templates.',
-      descAr: 'برومبتات نظام وقوالب XML للسياق الطويل وسير عمل للتفكير، لـ Gemini وChatGPT.',
-      descEn: 'System prompts, long-context XML templates, and reasoning workflows for Gemini and ChatGPT.',
-      url: 'https://github.com/mohammed-saray/ai-prompt-engineering-hub',
-      art: 'prompt-hub'
-    },
-    {
-      id: 'm7ai-cut',
-      title: 'M7AI Cut',
-      ltrTitle: true,
-      categories: ['forks'],
-      kindAr: 'نسخة متفرعة',
-      kindEn: 'Fork',
-      license: 'MIT',
-      summaryAr: 'نسخة متفرعة من FreeCut، محرّر فيديو متعدد المسارات في المتصفح.',
-      summaryEn: 'A fork of FreeCut, a multi-track browser video editor.',
-      descAr: 'نسخة متفرعة من FreeCut، محرّر فيديو متعدد المسارات يعمل في المتصفح.',
-      descEn: 'A fork of FreeCut, a multi-track video editor that runs in the browser.',
-      url: 'https://github.com/mohammed-saray/m7ai-cut',
-      secondaryUrl: 'https://freecut.net/',
-      secondaryLabelAr: 'المشروع الأصلي',
-      secondaryLabelEn: 'Upstream',
-      art: 'context-diet'
-    },
-    {
-      id: 'aec-model-bridge',
-      title: 'AEC Model Bridge',
-      ltrTitle: true,
-      categories: ['forks'],
-      kindAr: 'نسخة متفرعة',
-      kindEn: 'Fork',
-      license: 'GPL-3.0',
-      summaryAr: 'نسخة متفرعة من أداة تربط مساعدات الذكاء الاصطناعي بنماذج Revit.',
-      summaryEn: 'A fork of a tool connecting AI assistants to Revit models.',
-      descAr: 'نسخة متفرعة من أداة تربط مساعدات الذكاء الاصطناعي بنماذج Revit.',
-      descEn: 'A fork of a tool that connects AI assistants to Revit models.',
-      url: 'https://github.com/mohammed-saray/aec-model-bridge',
-      secondaryUrl: 'https://github.com/Sam-AEC/aec-model-bridge',
-      secondaryLabelAr: 'المشروع الأصلي',
-      secondaryLabelEn: 'Upstream',
-      art: 'codex-bridge'
-    }
-  ];
 
   function renderArt(key) {
     const baseOpen = `<svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -488,161 +188,100 @@
         <rect x="308" y="156" width="106" height="58" rx="10" fill="var(--art-bg)" stroke="var(--art-stroke)" stroke-width="1.2"/>
         <text x="121" y="189" text-anchor="middle" fill="var(--ink-2)" font-family="JetBrains Mono,monospace" font-size="10">SKILLS</text>
         <text x="241" y="189" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10">PLANNER</text>
-        <text x="361" y="189" text-anchor="middle" fill="var(--ink-2)" font-family="JetBrains Mono,monospace" font-size="10">CODEX</text>`
+        <text x="361" y="189" text-anchor="middle" fill="var(--ink-2)" font-family="JetBrains Mono,monospace" font-size="10">CODEX</text>`,
+
+      'm7ai-cut': `
+        <rect x="44" y="54" width="392" height="192" rx="14" fill="var(--art-surface)" stroke="var(--art-stroke)" stroke-width="1.5"/>
+        <rect x="68" y="92" width="128" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <rect x="212" y="92" width="200" height="34" rx="8" fill="var(--art-bg)" stroke="var(--art-stroke)" stroke-width="1.3"/>
+        <rect x="68" y="144" width="214" height="34" rx="8" fill="var(--art-bg)" stroke="var(--art-stroke)" stroke-width="1.3"/>
+        <rect x="298" y="144" width="114" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <rect x="68" y="196" width="344" height="22" rx="6" fill="var(--art-faint)"/>
+        <line x1="204" y1="70" x2="204" y2="232" stroke="var(--accent)" stroke-width="2.2"/>
+        <polygon points="196,68 212,68 204,80" fill="var(--accent)"/>`,
+
+      'aec-model-bridge': `
+        <rect x="44" y="72" width="136" height="156" rx="14" fill="var(--art-surface)" stroke="var(--art-stroke)" stroke-width="1.5"/>
+        <text x="112" y="144" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">AI AGENT</text>
+        <text x="112" y="168" text-anchor="middle" fill="var(--ink-2)" font-family="JetBrains Mono,monospace" font-size="10">PROMPTS</text>
+        <path d="M180 150 H298" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 5"/>
+        <circle cx="239" cy="150" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <rect x="298" y="72" width="138" height="156" rx="14" fill="var(--art-surface)" stroke="var(--accent)" stroke-width="1.8"/>
+        <polygon points="367,104 405,124 367,144 329,124" stroke="var(--accent)" stroke-width="1.8" fill="var(--accent-soft)"/>
+        <path d="M329 124 V168 L367 188 L405 168 V124" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+        <text x="367" y="212" text-anchor="middle" fill="var(--ink-2)" font-family="JetBrains Mono,monospace" font-size="10">REVIT MODEL</text>`
     };
 
     return baseOpen + (artworks[key] || artworks.burnrate) + baseClose;
   }
 
-  function arrowSvg() {
-    return `<svg class="dir-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  }
+  /* Subtle pointer-responsive magnification for labels & headings (fine pointers only) */
+  function initPointerMagnification(reducedMotion) {
+    if (reducedMotion) return;
+    const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!fineHover.matches) return;
 
-  function buildProjectRow(project, index) {
-    const num = String(index + 1).padStart(2, '0');
-    const mediaHtml = project.shot
-      ? `<img src="${project.shot}" width="960" height="600" loading="lazy" decoding="async" alt="${project.altEn}" data-alt-ar="${project.altAr}" data-alt-en="${project.altEn}">`
-      : renderArt(project.art);
+    const scopes = Array.from(document.querySelectorAll('[data-mag-scope]'));
+    if (!scopes.length) return;
 
-    const kindHtml = project.latinKind
-      ? `<span class="project-pill latin-mono">${project.kindEn}</span>`
-      : `<span class="project-pill ${project.live ? 'project-pill-live' : ''}"><span data-l="ar">${project.kindAr}</span><span data-l="en">${project.kindEn}</span></span>`;
+    const RADIUS = 160;
 
-    const primaryLabelAr = project.live ? 'افتح التطبيق' : 'عرض على GitHub';
-    const primaryLabelEn = project.live ? 'Open live app' : 'View on GitHub';
-
-    const secondaryLink = project.secondaryUrl
-      ? `<a class="row-link" href="${project.secondaryUrl}" target="_blank" rel="noopener noreferrer"><span data-l="ar">${project.secondaryLabelAr}</span><span data-l="en">${project.secondaryLabelEn}</span> ${arrowSvg()}</a>`
-      : '';
-
-    const caseLink = project.caseUrl
-      ? `<a class="row-link" href="${project.caseUrl}"><span data-l="ar">صفحة المشروع</span><span data-l="en">Case study</span> ${arrowSvg()}</a>`
-      : '';
-
-    const el = document.createElement('details');
-    el.className = 'project-row';
-    el.dataset.project = project.id;
-    el.dataset.cats = project.categories.join(',');
-    el.innerHTML = `
-      <summary class="project-row-summary">
-        <span class="project-index-num" aria-hidden="true">${num}</span>
-        <div class="project-row-head">
-          <div class="project-row-title-line">
-            <h3 class="project-row-title ${project.ltrTitle ? 'project-row-title-ltr' : ''}">${project.title}</h3>
-            ${kindHtml}
-            ${project.archived ? `<span class="project-pill"><span data-l="ar">مؤرشف</span><span data-l="en">Archived</span></span>` : ''}
-            ${project.license ? `<span class="project-pill latin-mono">${project.license}</span>` : ''}
-          </div>
-          <p class="project-row-blurb">
-            <span data-l="ar">${project.summaryAr}</span>
-            <span data-l="en">${project.summaryEn}</span>
-          </p>
-        </div>
-        <span class="disclosure-plus" aria-hidden="true">+</span>
-      </summary>
-      <div class="project-row-body">
-        <div class="project-row-media">${mediaHtml}</div>
-        <p class="project-row-desc">
-          <span data-l="ar">${project.descAr}</span>
-          <span data-l="en">${project.descEn}</span>
-        </p>
-        <div class="project-row-links">
-          <a class="row-link row-link-primary" href="${project.url}" target="_blank" rel="noopener noreferrer">
-            <span data-l="ar">${primaryLabelAr}</span>
-            <span data-l="en">${primaryLabelEn}</span>
-            ${arrowSvg()}
-          </a>
-          ${caseLink}
-          ${secondaryLink}
-        </div>
-      </div>
-    `;
-    return el;
-  }
-
-  /* Restrained luminous violet/blue ribbon motion for the hero canvas */
-  function initHeroCanvas(canvas, reducedMotion) {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let rafId = 0;
-    let visible = true;
-    let t = 0;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawFrame(t);
-    }
-
-    function drawFrame(time) {
-      ctx.clearRect(0, 0, width, height);
-
-      // Soft luminous violet/blue radial pools
-      const x1 = width * (0.72 + Math.sin(time * 0.35) * 0.06);
-      const y1 = height * (0.28 + Math.cos(time * 0.28) * 0.07);
-      const g1 = ctx.createRadialGradient(x1, y1, 10, x1, y1, Math.max(width, height) * 0.55);
-      g1.addColorStop(0, 'rgba(139, 124, 248, 0.22)');
-      g1.addColorStop(0.5, 'rgba(94, 160, 255, 0.08)');
-      g1.addColorStop(1, 'rgba(10, 11, 15, 0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, width, height);
-
-      // Three calm luminous sine ribbons
-      const ribbons = [
-        { amp: 24, freq: 0.0042, speed: 0.45, yBase: 0.34, color: 'rgba(139, 124, 248, 0.24)', width: 1.4 },
-        { amp: 32, freq: 0.0033, speed: -0.35, yBase: 0.54, color: 'rgba(94, 160, 255, 0.22)', width: 1.2 },
-        { amp: 18, freq: 0.0052, speed: 0.28, yBase: 0.72, color: 'rgba(167, 139, 250, 0.16)', width: 1.0 }
-      ];
-
-      ribbons.forEach((r, idx) => {
-        ctx.beginPath();
-        const step = 18;
-        for (let x = -step; x <= width + step; x += step) {
-          const y = height * r.yBase
-            + Math.sin(x * r.freq + time * r.speed + idx * 1.4) * r.amp
-            + Math.cos(x * r.freq * 0.5 - time * 0.22) * (r.amp * 0.45);
-          if (x === -step) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = r.width;
-        ctx.stroke();
+    function resetTargets(targets) {
+      targets.forEach((el) => {
+        el.style.setProperty('--ptr-scale', '1');
       });
     }
 
-    function loop() {
-      if (!visible) return;
-      t += 0.012;
-      drawFrame(t);
-      rafId = requestAnimationFrame(loop);
-    }
+    scopes.forEach((scope) => {
+      const targets = Array.from(scope.querySelectorAll('[data-mag-target]'));
+      if (!targets.length) return;
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
 
-    if (!reducedMotion) {
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          visible = entries[0]?.isIntersecting ?? true;
-          if (visible && !rafId) rafId = requestAnimationFrame(loop);
-          if (!visible && rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = 0;
+      function update() {
+        rafId = 0;
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const dist = Math.hypot(lastX - cx, lastY - cy);
+
+          if (dist < RADIUS) {
+            const maxScale = parseFloat(el.dataset.magMax || '1.12');
+            const linear = 1 - dist / RADIUS;
+            const eased = linear * linear * (3 - 2 * linear);
+            const scale = 1 + (maxScale - 1) * eased;
+            el.style.setProperty('--ptr-scale', scale.toFixed(4));
+          } else {
+            el.style.setProperty('--ptr-scale', '1');
           }
         });
-        io.observe(canvas);
       }
-      rafId = requestAnimationFrame(loop);
-    }
+
+      scope.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(update);
+      }, { passive: true });
+
+      scope.addEventListener('pointerleave', () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        resetTargets(targets);
+      });
+
+      window.addEventListener('blur', () => resetTargets(targets));
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) resetTargets(targets);
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -661,78 +300,39 @@
     const yearEl = $('#year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    // Hero ambient motion canvas
-    initHeroCanvas($('#hero-canvas'), reducedMotion);
-
-    // Hydrate any inline SVG art slots (gallery stage or case study pages)
+    // Hydrate any inline SVG art slots on project pages
     $$('[data-art-slot]').forEach((slot) => {
       slot.innerHTML = renderArt(slot.dataset.artSlot);
     });
 
-    // Featured interactive gallery stage (hover + focus + click/tap)
-    const stage = $('#gallery-stage');
-    const galleryItems = $$('[data-gallery-item]');
-    const stagePanels = $$('[data-stage-panel]');
+    // Pointer-responsive text magnification (fine pointers + motion allowed)
+    initPointerMagnification(reducedMotion);
 
-    function selectGalleryWorld(key) {
-      if (!stage || !key) return;
-      stage.dataset.activeTheme = key;
-      galleryItems.forEach((item) => {
-        const active = item.dataset.galleryItem === key;
-        item.classList.toggle('is-active', active);
-        const btn = $('[data-preview-trigger]', item);
-        if (btn) btn.setAttribute('aria-pressed', String(active));
-      });
-      stagePanels.forEach((panel) => {
-        panel.hidden = panel.dataset.stagePanel !== key;
-      });
-    }
-
-    galleryItems.forEach((item) => {
-      const key = item.dataset.galleryItem;
-      item.addEventListener('mouseenter', () => selectGalleryWorld(key));
-      item.addEventListener('focusin', () => selectGalleryWorld(key));
-      const previewBtn = $('[data-preview-trigger]', item);
-      if (previewBtn) {
-        previewBtn.addEventListener('click', () => selectGalleryWorld(key));
-      }
-    });
-
-    // Render complete project index on home page
-    const grid = $('#projects-grid');
-    if (grid) {
-      const frag = document.createDocumentFragment();
-      PROJECTS.forEach((p, idx) => frag.appendChild(buildProjectRow(p, idx)));
-      grid.appendChild(frag);
-    }
-
-    // Filterable index controls
+    // Launcher category filter controls
+    const launcherGrid = $('#launcher-grid');
+    const appTiles = launcherGrid ? $$('.app-tile', launcherGrid) : [];
     const filterButtons = $$('.filter-btn');
     const filterStatus = $('#filter-status');
 
-    filterButtons.forEach((btn) => {
-      const key = btn.dataset.filter;
-      const countEl = $('.filter-count', btn);
-      if (countEl) {
-        countEl.textContent = String(PROJECTS.filter((p) => key === 'all' || p.categories.includes(key)).length);
-      }
-    });
-
     function updateFilterStatus(visibleCount) {
-      if (!filterStatus) return;
-      const total = PROJECTS.length;
+      if (!filterStatus || !appTiles.length) return;
+      const total = appTiles.length;
+      if (visibleCount === total) {
+        filterStatus.textContent = '';
+        return;
+      }
       filterStatus.textContent = root.lang === 'ar'
         ? `يعرض ${visibleCount} من ${total} مشروع`
         : `Showing ${visibleCount} of ${total} projects`;
     }
 
     function applyFilter(filterKey) {
-      if (!grid) return;
+      if (!launcherGrid) return;
       let shown = 0;
-      $$('.project-row', grid).forEach((row) => {
-        const cats = (row.dataset.cats || '').split(',');
+      appTiles.forEach((tile) => {
+        const cats = (tile.dataset.cats || '').split(',');
         const visible = filterKey === 'all' || cats.includes(filterKey);
-        row.classList.toggle('is-hidden', !visible);
+        tile.classList.toggle('is-hidden', !visible);
         if (visible) shown += 1;
       });
       filterButtons.forEach((btn) => {
@@ -741,9 +341,18 @@
       updateFilterStatus(shown);
     }
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
-    });
+    if (launcherGrid && filterButtons.length) {
+      filterButtons.forEach((btn) => {
+        const key = btn.dataset.filter || 'all';
+        const countEl = $('.filter-count', btn);
+        if (countEl) {
+          countEl.textContent = String(
+            appTiles.filter((t) => key === 'all' || (t.dataset.cats || '').split(',').includes(key)).length
+          );
+        }
+        btn.addEventListener('click', () => applyFilter(key));
+      });
+    }
 
     // Mobile navigation menu
     const menu = $('#menu-toggle');
@@ -799,9 +408,9 @@
         );
       }
 
-      if (grid) {
-        const visibleRows = $$('.project-row:not(.is-hidden)', grid).length;
-        updateFilterStatus(visibleRows);
+      if (launcherGrid) {
+        const visibleCount = $$('.app-tile:not(.is-hidden)', launcherGrid).length;
+        updateFilterStatus(visibleCount);
       }
     }
 
@@ -911,7 +520,7 @@
 
     // Active nav highlight on home page
     const navLinks = $$('.site-nav .nav-link');
-    const sections = ['featured', 'projects', 'about', 'contact']
+    const sections = ['apps', 'about', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -962,6 +571,6 @@
       window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
     }
 
-    if (grid) applyFilter('all');
+    if (launcherGrid) applyFilter('all');
   });
 })();

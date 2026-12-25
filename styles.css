@@ -1592,3 +1592,6 @@ html.has-reveal .reveal.is-visible {
     transform: none;
   }
 }
+
+/* Original creator signature, shared across all portfolio pages. */
+.m7-signature{display:inline-flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.04em;direction:ltr}.m7-signature img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(92,157,255,.35))}

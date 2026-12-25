@@ -244,7 +244,10 @@
         rafId = 0;
         targets.forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) return;
+          if (rect.width === 0 || rect.height === 0) {
+            el.style.setProperty('--ptr-scale', '1');
+            return;
+          }
 
           const cx = rect.left + rect.width * 0.5;
           const cy = rect.top + rect.height * 0.5;

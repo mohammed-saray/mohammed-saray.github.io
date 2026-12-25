@@ -1620,7 +1620,26 @@ html.has-reveal .reveal.is-visible {
 /* A thin reading guide follows the actual line without changing layout. */
 @media(hover:hover) and (pointer:fine){
  .reading-guide{position:relative}
- .reading-guide::after{content:"";position:absolute;left:var(--reading-x,0);top:var(--reading-y,0);width:var(--reading-w,0);height:2px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 8px var(--accent-border);opacity:0;pointer-events:none;transition:opacity .14s ease}
- .reading-guide.is-reading::after{opacity:1}
+ .reading-guide::after{display:none;content:"";position:absolute;left:var(--reading-x,0);top:var(--reading-y,0);width:var(--reading-w,0);height:2px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 8px var(--accent-border);opacity:0;pointer-events:none;transition:opacity .14s ease}
+ .reading-guide.is-reading::after{display:block;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.reading-guide::after{transition:none!important}}
+
+/* Orbital launcher: preserves ordinary direct-link grid as no-JS/mobile/reduced-motion fallback. */
+.orbit-controls[hidden],.orbit-controls [hidden]{display:none!important}
+.orbit-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.orbit-actions,.orbit-selected{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.orbit-selected{font-size:.86rem;color:var(--ink-2)}
+.orbit-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:100px;background:var(--bg-card);color:var(--ink);font-size:.78rem;font-weight:650;cursor:pointer}
+.orbit-btn[aria-pressed=true],.orbit-open{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent)}.orbit-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.launcher-grid.orbit-mode{display:block;position:relative;isolation:isolate;min-height:600px;height:clamp(600px,76vh,700px);padding:0;margin:0;border:0;border-radius:0;overflow:hidden;background:transparent}
+.orbit-mode::before,.orbit-mode::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid var(--accent-border);border-radius:50%;width:calc(var(--orbit-rx,320px)*2);height:calc(var(--orbit-ry,210px)*2);pointer-events:none;opacity:.55;z-index:-1;box-shadow:inset 0 0 32px var(--aura-1)}
+.orbit-mode::after{width:calc(var(--orbit-inner-rx,170px)*2);height:calc(var(--orbit-inner-ry,105px)*2);border-style:dashed;opacity:.65}
+.orbit-mode.orbit-single-ring::after{display:none}
+.orbit-mode .app-tile{position:absolute;left:50%;top:50%;width:114px;max-width:114px;padding:4px;transform:translate(-50%,-50%) translate3d(var(--orbit-x,0),var(--orbit-y,0),0);z-index:1;gap:5px;transition:opacity .2s,filter .2s;will-change:transform}
+.orbit-mode .app-icon{width:62px;height:62px}.orbit-mode .app-label{font-size:.72rem;line-height:1.2;overflow-wrap:anywhere;max-width:108px}
+.orbit-mode .app-tile.is-sun{z-index:3}.orbit-mode .is-sun .app-icon{width:105px;height:105px;border-color:var(--accent);box-shadow:0 0 38px 8px var(--icon-glow),inset 0 1px 9px #ffffff55}
+.orbit-mode .is-sun .app-label{font-size:.9rem;font-weight:800;color:var(--ink)}
+.orbit-mode .app-tile:hover,.orbit-mode .app-tile:focus-visible{z-index:4}
+@media(prefers-reduced-motion:reduce){.orbit-mode .app-tile{transition:none!important}}
+
+#orbit-pause{width:44px;min-width:44px;padding:0;font-size:17px;border-radius:50%}#orbit-pause [data-l]{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

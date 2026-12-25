@@ -70,7 +70,7 @@
     } catch {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body data-title-en="Mohammed Al-Saray | Engineering Student &amp; AI Developer Tools" data-title-ar="محمد السراي | طالب هندسة وباني أدوات ذكاء اصطناعي">
   <a class="skip-link" href="#main">
@@ -160,6 +160,10 @@
           </div>
         </div>
 
+        <div class="orbit-controls" hidden>
+  <div class="orbit-actions"><button class="orbit-btn" id="orbit-mode-toggle" type="button" aria-pressed="false"><span data-l="ar">عرض المدار</span><span data-l="en">Orbit view</span></button><button class="orbit-btn" id="orbit-pause" type="button" aria-pressed="false" hidden><span class="orbit-pause-glyph" aria-hidden="true">Ⅱ</span><span data-l="ar">إيقاف الحركة</span><span data-l="en">Pause motion</span></button></div>
+  <div class="orbit-selected"><span id="orbit-project-name" aria-live="polite"></span><a class="orbit-btn orbit-open" id="orbit-open" href="projects/khatwa/" hidden><span data-l="ar">افتح المشروع</span><span data-l="en">Open project</span></a></div>
+</div>
         <nav class="launcher-grid" id="launcher-grid" aria-label="Projects">
           <!-- 01 Khatwa -->
           <a class="app-tile" href="projects/khatwa/" data-app="khatwa" data-cats="live">
@@ -491,5 +495,6 @@
   </main>
 
   <script src="app.js?v=9" defer></script>
+<script src="orbit.js?v=4" defer></script>
 </body>
 </html>

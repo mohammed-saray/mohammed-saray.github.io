@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     brandReset.setAttribute('aria-label',brandReset.title);
     open.hidden = !running || !selected;
     activeName.textContent = running && selected ? name(selected) : '';
-    if (selected) open.href = selected.href;
+    if (selected) { open.href = selected.href; if (selected.target) {open.target=selected.target;open.rel=selected.rel;} else {open.removeAttribute("target");open.removeAttribute("rel");} }
   }
   function setMode() {
     running = capable.matches && preference === 'orbit' && !reduced.matches;

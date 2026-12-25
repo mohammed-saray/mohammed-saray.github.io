@@ -1661,3 +1661,15 @@ html.has-reveal .reveal.is-visible {
 .orbit-brand-sun:hover{transform:translate(-50%,-50%) scale(1.045);filter:drop-shadow(0 0 28px var(--accent))}
 .orbit-brand-sun:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 #orbit-brand-reset{width:44px;min-width:44px;padding:0;border-radius:50%}
+
+/* Project worlds: same icon/orbit language, smaller real section navigator. */
+.case-orbit-portal{padding:clamp(14px,3vw,30px) 0 16px;border-bottom:1px solid var(--border)}
+.case-orbit-heading{display:flex;align-items:center;justify-content:center}.case-orbit-title{font-size:clamp(22px,3.5vw,34px);font-weight:750;margin:12px 0 14px;text-align:center;color:var(--ink)}
+.case-orbit-portal .case-mini-orbit{max-width:900px;margin-inline:auto}
+.case-orbit-portal .case-mini-orbit.orbit-mode{height:clamp(360px,46vh,430px);min-height:360px;max-height:430px}
+.case-orbit-portal .case-mini-orbit .app-icon{width:64px;height:64px}
+.case-orbit-portal .case-mini-orbit.orbit-mode .is-sun .app-icon{width:92px;height:92px}
+.case-orbit-portal .orbit-brand-sun{width:108px;height:108px}
+.case-orbit-portal .app-label{font-size:.8rem}
+#case-overview,[id^="m7-case-section-"]{scroll-margin-top:84px}
+@media(max-width:600px){.case-orbit-portal .case-mini-orbit{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px}.case-orbit-title{font-size:20px}.case-orbit-portal .case-mini-orbit .app-icon{width:54px;height:54px}.case-orbit-portal .app-label{font-size:.73rem}}

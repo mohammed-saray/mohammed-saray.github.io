@@ -577,3 +577,56 @@
     if (launcherGrid) applyFilter('all');
   });
 })();
+
+// Reading guide: locate the rendered text line beneath a precise pointer.
+document.addEventListener('DOMContentLoaded', () => {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const selector = '.launcher-subtitle,.case-lead,.case-panel p,.about-copy p:not(.sec-eyebrow),.about-text p,.stepper-panel p';
+  for (const paragraph of document.querySelectorAll(selector)) {
+    let pending = 0;
+    let y = 0;
+    paragraph.classList.add('reading-guide');
+    function clear() {
+      if (pending) cancelAnimationFrame(pending);
+      pending = 0;
+      paragraph.classList.remove('is-reading');
+    }
+    function draw() {
+      pending = 0;
+      if (!fine.matches) return clear();
+      const box = paragraph.getBoundingClientRect();
+      if (!box.width || !box.height || !paragraph.offsetWidth) return clear();
+      const scale = box.width / paragraph.offsetWidth;
+      const range = document.createRange();
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const fragments = [];
+      while (walker.nextNode()) {
+        if (!walker.currentNode.textContent.trim()) continue;
+        range.selectNodeContents(walker.currentNode);
+        for (const rect of range.getClientRects()) {
+          if (rect.width > 0 && rect.height > 0) fragments.push(rect);
+        }
+      }
+      if (!fragments.length) return clear();
+      // Find the nearest rendered text baseline, then join all bidi fragments on that line.
+      const closest = fragments.reduce((best, rect) =>
+        Math.abs((rect.top + rect.bottom) / 2 - y) < Math.abs((best.top + best.bottom) / 2 - y) ? rect : best);
+      const center = (closest.top + closest.bottom) / 2;
+      const line = fragments.filter(rect => Math.abs((rect.top + rect.bottom) / 2 - center) < Math.max(4, closest.height * .35));
+      const left = Math.max(box.left, Math.min(...line.map(rect => rect.left)));
+      const right = Math.min(box.right, Math.max(...line.map(rect => rect.right)));
+      const bottom = Math.min(box.bottom, Math.max(...line.map(rect => rect.bottom)) + 2);
+      paragraph.style.setProperty('--reading-x', ((left - box.left) / scale) + 'px');
+      paragraph.style.setProperty('--reading-y', ((bottom - box.top) / scale) + 'px');
+      paragraph.style.setProperty('--reading-w', ((right - left) / scale) + 'px');
+      paragraph.classList.add('is-reading');
+    }
+    paragraph.addEventListener('pointermove', event => {
+      if (!fine.matches || event.pointerType === 'touch') return clear();
+      y = event.clientY;
+      if (!pending) pending = requestAnimationFrame(draw);
+    }, {passive:true});
+    paragraph.addEventListener('pointerleave', clear);
+    paragraph.addEventListener('pointercancel', clear);
+  }
+});

@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://mohammed-saray.github.io/projects/khatwa/">
   <meta property="og:title" content="Khatwa (خُطوة) — Arabic-First Programming Lab | Mohammed Al-Saray">
   <meta property="og:description" content="20 interactive lessons for programming basics: run JavaScript and Python step-by-step in animated scenes and flowcharts, and diagram C++ code.">
-  <meta property="og:image" content="https://mohammed-saray.github.io/assets/shots/khatwa-python-trace.webp">
+  <meta property="og:image" content="https://mohammed-saray.github.io/og.png">
 
   <script type="application/ld+json">
   {
@@ -52,7 +52,7 @@
     } catch {}
   </script>
 
-  <link rel="stylesheet" href="../../styles.css?v=9">
+  <link rel="stylesheet" href="../../styles.css?v=11">
 </head>
 <body data-title-en="Khatwa (خُطوة) — Case Study | Mohammed Al-Saray" data-title-ar="خُطوة (Khatwa) — دراسة المشروع | محمد السراي">
   <a class="skip-link" href="#main">
@@ -137,8 +137,20 @@
             </div>
           </div>
 
-          <div class="case-media-frame reveal">
-            <img src="../../assets/shots/khatwa-python-trace.webp" width="960" height="600" loading="eager" decoding="async" alt="Khatwa simulator showing an executed Python trace" data-alt-ar="لقطة من محاكي خُطوة تعرض تتبّع تنفيذ Python" data-alt-en="Khatwa simulator showing an executed Python trace">
+          <div class="case-media-frame khatwa-diagram reveal" role="group" aria-label="Khatwa learning diagram">
+            <div class="diagram-caption"><span data-l="ar">من الكود إلى الفهم</span><span data-l="en">From code to understanding</span></div>
+            <div class="diagram-workspace">
+              <div class="diagram-card diagram-code" dir="ltr"><span class="diagram-label">Python</span><code><b>1</b> total = <em>3</em> + <em>4</em><br><b>2</b> print(total)</code><div class="diagram-output"><span>Output</span><strong>7</strong></div></div>
+              <div class="diagram-flow">
+                <span class="diagram-label"><span data-l="ar">مسار التنفيذ</span><span data-l="en">Execution flow</span></span>
+                <div class="diagram-node"><span data-l="ar">ابدأ</span><span data-l="en">Start</span></div>
+                <span class="diagram-arrow" aria-hidden="true">↓</span>
+                <div class="diagram-node diagram-active" dir="ltr">total = 7</div>
+                <span class="diagram-arrow" aria-hidden="true">↓</span>
+                <div class="diagram-node" dir="ltr">print → 7</div>
+              </div>
+            </div>
+            <div class="diagram-steps"><span><b>01</b><span data-l="ar">تعلّم</span><span data-l="en">Learn</span></span><i aria-hidden="true"></i><span><b>02</b><span data-l="ar">جرّب</span><span data-l="en">Practice</span></span><i aria-hidden="true"></i><span><b>03</b><span data-l="ar">تتبّع</span><span data-l="en">Trace</span></span></div>
           </div>
         </div>
       </div>
@@ -239,6 +251,6 @@
     </section>
   </main>
 
-  <script src="../../app.js?v=8" defer></script>
+  <script src="../../app.js?v=9" defer></script>
 </body>
 </html>

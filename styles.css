@@ -1596,3 +1596,31 @@ html.has-reveal .reveal.is-visible {
 
 /* Original creator signature, shared across all portfolio pages. */
 .m7-signature{display:inline-flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.04em;direction:ltr}.m7-signature img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(92,157,255,.35))}
+
+/* Explanatory Khatwa illustration: actual HTML, not a screenshot. */
+.khatwa-diagram{padding:clamp(16px,3vw,28px);display:grid;gap:20px;background:radial-gradient(ellipse at top right,var(--aura-1),transparent 65%),var(--bg-card);min-width:0}
+.diagram-caption{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:800;color:var(--ink)}
+.diagram-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.diagram-card,.diagram-flow{min-width:0;padding:12px;border:1px solid var(--accent-border);border-radius:16px;background:var(--bg-elev)}
+.diagram-label{display:block;color:var(--accent);font-size:.72rem;font-weight:700;margin-bottom:10px}
+.diagram-code code{display:block;font-size:clamp(.65rem,1.2vw,.85rem);line-height:1.8;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.diagram-code b{color:var(--ink-3);font-weight:400;margin-inline-end:3px}.diagram-code em{font-style:normal;color:var(--accent)}
+.diagram-output{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:9px;border-radius:8px;background:var(--accent-soft);font-size:.74rem;color:var(--ink)}
+.diagram-output strong{color:var(--accent);font-size:1.25rem}.diagram-flow{text-align:center}.diagram-node{border:1px solid var(--accent-border);border-radius:10px;padding:7px;font-size:.76rem;font-weight:650;overflow-wrap:anywhere}
+.diagram-active{background:var(--accent-soft);box-shadow:0 0 12px var(--aura-1);color:var(--accent)}.diagram-arrow{display:block;color:var(--accent);font-weight:700}
+.diagram-steps{display:flex;align-items:center;gap:8px;justify-content:space-between}.diagram-steps>span{display:grid;justify-items:center;color:var(--ink-2);font-size:.75rem;gap:4px}.diagram-steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);font:700 .9rem var(--mono)}.diagram-steps i{flex:1;height:1px;background:var(--accent-border)}
+@media(max-width:380px){.diagram-workspace{grid-template-columns:minmax(0,1fr)}}
+/* Scale descriptions on hover, only where there is a precise pointer; no reflow. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .launcher-subtitle,.case-lead,.case-panel p,.about-copy p,.about-text p,.stepper-panel p{transform:scale(1);transform-origin:left center;transition:transform .22s var(--ease),color .22s var(--ease)}
+ html[dir="rtl"] :is(.launcher-subtitle,.case-lead,.case-panel p,.about-copy p,.about-text p,.stepper-panel p){transform-origin:right center}
+ :is(.launcher-subtitle,.case-lead,.case-panel p,.about-copy p,.about-text p,.stepper-panel p):hover{transform:scale(1.035);color:var(--ink)}
+}
+
+/* A thin reading guide follows the actual line without changing layout. */
+@media(hover:hover) and (pointer:fine){
+ .reading-guide{position:relative}
+ .reading-guide::after{content:"";position:absolute;left:var(--reading-x,0);top:var(--reading-y,0);width:var(--reading-w,0);height:2px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 8px var(--accent-border);opacity:0;pointer-events:none;transition:opacity .14s ease}
+ .reading-guide.is-reading::after{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.reading-guide::after{transition:none!important}}

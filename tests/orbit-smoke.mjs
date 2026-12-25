@@ -40,11 +40,13 @@ try {
  await rpc('Runtime.enable');await rpc('Page.enable');
  await rpc('Emulation.setDeviceMetricsOverride',{width:1440,height:950,deviceScaleFactor:1,mobile:false});
  await rpc('Page.navigate',{url:page+'?lang=ar'});
- for(let n=0;n<70;n++){if(await evaluate("document.readyState!=='loading' && !!document.querySelector('.is-sun')"))break;await wait(100);}
+ for(let n=0;n<70;n++){if(await evaluate("document.readyState!=='loading' && !document.querySelector('#orbit-brand-sun').hidden"))break;await wait(100);}
  await wait(200);
  check('17 visible planets',await evaluate("document.querySelectorAll('.app-tile:not(.is-hidden)').length"),17);
  check('Arabic viewport',await evaluate("[document.documentElement.lang,document.documentElement.dir,document.documentElement.scrollWidth<=document.documentElement.clientWidth+1]"),['ar','rtl',true]);
- check('initial sun',await evaluate("document.querySelector('.is-sun').dataset.app"),'khatwa');
+ check('initial M7 sun',await evaluate("!document.getElementById('orbit-brand-sun').hidden && !document.querySelector('.is-sun')"),true);
+ check('original logo loaded',await evaluate("document.querySelector('#orbit-brand-sun img').naturalWidth===1254"),true);
+ check('brand safe instagram link',await evaluate("(()=>{const el=document.getElementById('orbit-brand-sun');return [el.href,el.target,el.rel]})()"),['https://www.instagram.com/m7.ai.g/','_blank','noopener noreferrer']);
  check('transparent stage',await evaluate("((s)=>[s.backgroundColor,s.backgroundImage,s.borderTopWidth])(getComputedStyle(document.querySelector('.launcher-grid')))"),['rgba(0, 0, 0, 0)','none','0px']);
  const before=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");
  await wait(350);
@@ -61,13 +63,16 @@ try {
  check('pointer selection chooses ReelVet',await evaluate("document.querySelector('.is-sun').dataset.app"),'reelvet');
  check('center settles',await evaluate("Math.abs(parseFloat(document.querySelector('.is-sun').style.getPropertyValue('--orbit-x')))<3 && Math.abs(parseFloat(document.querySelector('.is-sun').style.getPropertyValue('--orbit-y')))<3"),true);
  check('open target matches selected',await evaluate("document.getElementById('orbit-open').href.endsWith('/projects/reelvet/')"),true);
+ check('logo hidden when project selected',await evaluate("document.getElementById('orbit-brand-sun').hidden"),true);
+ await evaluate("document.getElementById('orbit-brand-reset').click()");check('return to brand',await evaluate("!document.getElementById('orbit-brand-sun').hidden && !document.querySelector('.is-sun')"),true);
+ await evaluate("document.getElementById('orbit-brand-sun').blur()");
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual pause aria state',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'true');
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual resume',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'false');
  check('speed defaults 1x',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
  await evaluate("document.querySelector('#orbit-speed').click()");check('speed 2x',await evaluate("document.querySelector('.speed-rate').textContent"),'2×');
  await evaluate("document.querySelector('#orbit-speed').click()");check('speed 3x',await evaluate("document.querySelector('.speed-rate').textContent"),'3×');
  await evaluate("document.querySelector('#orbit-speed').click()");check('speed wraps',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
- await evaluate("document.querySelector('[data-filter=live]').click()");check('filter three live apps',await evaluate("document.querySelectorAll('.app-tile:not(.is-hidden)').length"),3);check('filtered sun is visible',await evaluate("!document.querySelector('.is-sun').classList.contains('is-hidden')"),true);
+ await evaluate("document.querySelector('[data-filter=live]').click()");check('filter three live apps',await evaluate("document.querySelectorAll('.app-tile:not(.is-hidden)').length"),3);check('brand remains center while filtering',await evaluate("!document.getElementById('orbit-brand-sun').hidden && !document.querySelector('.is-sun')"),true);
  await evaluate("document.querySelector('[data-filter=all]').click()");await evaluate("document.querySelector('#orbit-mode-toggle').click()");check('grid mode preserved',await evaluate("!document.querySelector('.launcher-grid').classList.contains('orbit-mode')"),true);
  check('all 17 direct links',await evaluate("new Set([...document.querySelectorAll('.app-tile')].map(a=>a.href)).size"),17);
  await evaluate("document.querySelector('#orbit-mode-toggle').click()");check('orbit mode restored',await evaluate("document.querySelector('.launcher-grid').classList.contains('orbit-mode')"),true);

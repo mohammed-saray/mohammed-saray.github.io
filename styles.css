@@ -1652,3 +1652,12 @@ html.has-reveal .reveal.is-visible {
 #orbit-speed{width:55px;gap:2px}
 #orbit-speed svg{width:17px;height:17px;flex:none}
 .speed-rate{font-size:10px;font-family:var(--mono);font-weight:700;color:var(--accent)}
+
+/* Creator signature is the default sun. Show only in desktop orbit mode. */
+.orbit-brand-sun[hidden],#orbit-brand-reset[hidden]{display:none!important}
+.orbit-brand-sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:124px;height:124px;display:grid;place-items:center;border-radius:50%;isolation:isolate;transition:filter .22s var(--ease),transform .22s var(--ease);filter:drop-shadow(0 0 20px var(--aura-1))}
+.orbit-brand-sun img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.orbit-brand-sun::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--aura-1);filter:blur(18px);z-index:-1;pointer-events:none}
+.orbit-brand-sun:hover{transform:translate(-50%,-50%) scale(1.045);filter:drop-shadow(0 0 28px var(--accent))}
+.orbit-brand-sun:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+#orbit-brand-reset{width:44px;min-width:44px;padding:0;border-radius:50%}

@@ -4,14 +4,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const mode = document.getElementById('orbit-mode-toggle');
   const pause = document.getElementById('orbit-pause');
   const speed = document.getElementById('orbit-speed');
+  const brand = document.getElementById('orbit-brand-sun');
+  const brandReset = document.getElementById('orbit-brand-reset');
   const open = document.getElementById('orbit-open');
   const activeName = document.getElementById('orbit-project-name');
   const controls = document.querySelector('.orbit-controls');
-  if (!grid || !mode || !pause || !speed || !open || !activeName || !controls) return;
+  if (!grid || !mode || !pause || !speed || !brand || !brandReset || !open || !activeName || !controls) return;
   const tiles = [...grid.querySelectorAll('.app-tile')];
   const capable = matchMedia('(min-width: 880px) and (hover:hover) and (pointer:fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let preference = 'orbit', selected = tiles[0], running = false, paused = false;
+  let preference = 'orbit', selected = null, running = false, paused = false;
   const rates = [1, 2, 3];
   let speedIndex = 0, pointerFactor = 1;
   let gridHovered = false, gridFocused = false, phase = 0, last = 0, frame = 0;
@@ -27,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function sync() {
     const list = visible();
-    if (!list.includes(selected)) selected = list[0] || null;
+    if (selected && !list.includes(selected)) selected = null;
     for (const tile of tiles) {
       const sun = running && tile === selected;
       tile.classList.toggle('is-sun', sun);
@@ -50,6 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
     speed.querySelector('.speed-rate').textContent=rates[speedIndex]+'×';
     speed.title=(lang()?'سرعة الحركة ':'Motion speed ')+rates[speedIndex]+'×';
     speed.setAttribute('aria-label',speed.title);
+    brand.hidden = !running || Boolean(selected);
+    brandReset.hidden = !running || !selected;
+    brand.title=lang()?'M7 AI.G على Instagram':'M7 AI.G on Instagram';
+    brand.setAttribute('aria-label',brand.title);
+    brandReset.title=lang()?'رجوع الشعار للمركز':'Return M7 to center';
+    brandReset.setAttribute('aria-label',brandReset.title);
     open.hidden = !running || !selected;
     activeName.textContent = running && selected ? name(selected) : '';
     if (selected) open.href = selected.href;
@@ -102,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try{localStorage.setItem('m7:launcher-mode',preference);}catch{}
     setMode();
   });
+  brandReset.addEventListener('click',()=>{selected=null;sync();brand.focus();});
   pause.addEventListener('click',()=>{paused=!paused;sync();});
   speed.addEventListener('click',()=>{speedIndex=(speedIndex+1)%rates.length;sync();});
   for(const tile of tiles) tile.addEventListener('click',event=>{

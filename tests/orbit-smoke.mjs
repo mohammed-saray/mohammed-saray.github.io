@@ -51,7 +51,11 @@ try {
  const after=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");
  check('continuous drift',before!==after,true);
  const point=await evaluate("(()=>{const r=document.querySelector('[data-app=reelvet]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2-8}})()");
- await rpc('Input.dispatchMouseEvent',{type:'mouseMoved',...point});await wait(350);
+ await rpc('Input.dispatchMouseEvent',{type:'mouseMoved',...point});await wait(650);
+ const hoverBefore=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");
+ await wait(500);
+ const hoverAfter=await evaluate("document.querySelector('[data-app=reelvet]').style.getPropertyValue('--orbit-x')");
+ check('pointer hover slows rather than freezes',hoverBefore!==hoverAfter,true);
  const stablePoint=await evaluate("(()=>{const r=document.querySelector('[data-app=reelvet] .app-icon').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
  await rpc('Input.dispatchMouseEvent',{type:'mouseMoved',...stablePoint});await rpc('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...stablePoint});await rpc('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...stablePoint});await wait(1000);
  check('pointer selection chooses ReelVet',await evaluate("document.querySelector('.is-sun').dataset.app"),'reelvet');
@@ -60,8 +64,8 @@ try {
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual pause aria state',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'true');
  await evaluate("document.querySelector('#orbit-pause').click()");check('manual resume',await evaluate("document.querySelector('#orbit-pause').getAttribute('aria-pressed')"),'false');
  check('speed defaults 1x',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
- await evaluate("document.querySelector('#orbit-speed').click()");check('speed 1.5x',await evaluate("document.querySelector('.speed-rate').textContent"),'1.5×');
  await evaluate("document.querySelector('#orbit-speed').click()");check('speed 2x',await evaluate("document.querySelector('.speed-rate').textContent"),'2×');
+ await evaluate("document.querySelector('#orbit-speed').click()");check('speed 3x',await evaluate("document.querySelector('.speed-rate').textContent"),'3×');
  await evaluate("document.querySelector('#orbit-speed').click()");check('speed wraps',await evaluate("document.querySelector('.speed-rate').textContent"),'1×');
  await evaluate("document.querySelector('[data-filter=live]').click()");check('filter three live apps',await evaluate("document.querySelectorAll('.app-tile:not(.is-hidden)').length"),3);check('filtered sun is visible',await evaluate("!document.querySelector('.is-sun').classList.contains('is-hidden')"),true);
  await evaluate("document.querySelector('[data-filter=all]').click()");await evaluate("document.querySelector('#orbit-mode-toggle').click()");check('grid mode preserved',await evaluate("!document.querySelector('.launcher-grid').classList.contains('orbit-mode')"),true);

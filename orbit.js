@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const capable = matchMedia('(min-width: 880px) and (hover:hover) and (pointer:fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let preference = 'orbit', selected = tiles[0], running = false, paused = false;
-  const rates = [1, 1.5, 2];
-  let speedIndex = 0;
+  const rates = [1, 2, 3];
+  let speedIndex = 0, pointerFactor = 1;
   let gridHovered = false, gridFocused = false, phase = 0, last = 0, frame = 0;
   const position = new Map();
   const visible = () => tiles.filter(tile => !tile.classList.contains('is-hidden'));
@@ -66,8 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
     frame = 0;
     if (!running) return;
     const dt=Math.min(50, Math.max(0,now-last)); last=now;
-    const moving = !(paused || gridHovered || gridFocused || document.hidden);
-    if (moving) phase += dt * .000095 * rates[speedIndex]; // base revolution about 66 seconds
+    const moving = !(paused || gridFocused || document.hidden);
+    pointerFactor += ((gridHovered ? .16 : 1) - pointerFactor) * (1 - Math.exp(-dt/120));
+    if (moving) phase += dt * .000095 * rates[speedIndex] * pointerFactor; // base revolution about 66 seconds
     const others=visible().filter(t=>t!==selected);
     const innerCount = others.length > 8 ? Math.min(5, Math.ceil(others.length*.35)) : 0;
     const inner=others.slice(0,innerCount), outer=others.slice(innerCount);

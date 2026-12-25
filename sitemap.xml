@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mohammed-saray.github.io/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/khatwa/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/reelvet/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/ai-utilities/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mohammed-saray.github.io/projects/codex-desktop-bridge/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mohammed-saray.github.io/ai-reset-clock/</loc></url>
   <url><loc>https://mohammed-saray.github.io/pic18-pipeline-simulator/</loc></url>
-  <url><loc>https://mohammed-saray.github.io/khatwa/</loc></url>
 </urlset>
